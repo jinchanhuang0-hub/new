@@ -75,9 +75,9 @@ export const blogHtml = String.raw`
           <button type="button" data-blog-category="Holidays" data-blog-category-pinned="true">Holidays</button>
         </div>
         <div class="blog-card-grid">
-          <a class="blog-feature-card" href="/blog/how-to-put-on-a-belt-buckle" data-card-image-fit="full" data-blog-category="Custom Belt Buckle" aria-label="Read How to Put On a Belt Buckle After You Win a Rodeo Award">
+          <a class="blog-feature-card" href="/blog/how-to-put-on-a-belt-buckle" data-card-image-fit="full" data-blog-category="Custom Belt Buckle" aria-label="Read How to Put On a Belt Buckle?">
             <img src="/assets/images/rodeo-horse-trophy-buckle-worn.webp" srcset="/assets/images/rodeo-horse-trophy-buckle-worn-640.webp 640w, /assets/images/rodeo-horse-trophy-buckle-worn.webp 1600w" sizes="(max-width:680px) 94vw, 480px" data-use-original="true" width="1600" height="900" alt="Oval horse trophy buckle worn on a brown leather belt">
-            <div class="blog-feature-body"><div class="blog-feature-meta"><span>Custom Belt Buckle</span><span>Wearing Guide</span></div><h2>How to Put On a Belt Buckle After You Win a Rodeo Award</h2><p>Identify a compatible belt, attach a western trophy buckle and fasten it. Includes a fitting card for rodeo award recipients.</p><span class="blog-feature-link">Read More</span></div>
+            <div class="blog-feature-body"><div class="blog-feature-meta"><span>Custom Belt Buckle</span><span>Wearing Guide</span></div><h2>How to Put On a Belt Buckle?</h2><p>Check whether your strap fits, attach a western buckle with snaps or Chicago screws and fasten it at your waist.</p><span class="blog-feature-link">Read More</span></div>
           </a>
           <a class="blog-feature-card" href="/blog/custom-beer-tokens-redemption-value" data-card-image-fit="full" data-blog-category="Custom Coins" aria-label="Read Custom Beer Tokens: Fixed Serving or Credit Value?">
             ${beerTokenImages.cover ? `<img src="${beerTokenImages.cover}" width="1600" height="900" data-use-original="true" title="Custom Beer Tokens: Serving and Credit Options" alt="Two metal beer tokens marked HALF PINT and £3 CREDIT on a taproom counter.">` : ""}

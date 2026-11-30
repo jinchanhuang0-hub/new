@@ -244,6 +244,7 @@
   max-height: 480px;
 }
 
+#how-to-put-on-a-belt-buckle .blog-article-header > .blog-article-hero-image,
 #custom-metal-keychain-materials .blog-article-header > .blog-article-hero-image.blog-article-natural-image {
   width: calc(100% + (2 * var(--article-pad)));
   max-width: none;
