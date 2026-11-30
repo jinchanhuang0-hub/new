@@ -82,7 +82,7 @@ export const customWesternBeltBucklesWomenRetailGuideArticleHtml = String.raw`
 <p>Ask the supplier to quote the packaging you need rather than assuming a pouch, printed card or gift box is included. Confirm any barcode or stock-label requirements separately.</p>
 <p>Your product information should distinguish the base material from the decorative finish. For example, “zinc alloy with an antique silver-tone finish” describes different attributes; it should not become “sterling silver” in a retail listing.</p>
 <p>Include dimensions, belt compatibility, package contents and appropriate care information. Obtain care guidance for the confirmed finish instead of copying instructions from a different metal product.</p>
-<p>Clear information also helps store staff explain whether a customer needs a compatible replacement strap.</p>
+<p>Clear information also helps store staff explain whether a customer needs a compatible replacement strap. For buckle-only orders, adapt these <a href="/blog/how-to-put-on-a-belt-buckle">trophy buckle fitting instructions</a> for your package insert.</p>
 <figure class="blog-article-image blog-image-3x2 blog-article-natural-image western-buckle-packaging-image">
   <img src="/assets/images/western-belt-buckle-retail-packaging.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="Western buckle packaging concept with a lined presentation box, printed protective pouch and product card">
   <figcaption>Confirm protection, presentation and labeling requirements when requesting packaging.</figcaption>

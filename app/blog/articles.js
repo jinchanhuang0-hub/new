@@ -1,3 +1,4 @@
+import { rodeoBuckleGuide } from "./rodeoBuckleGuide";
 import { blogArticles as existingBlogArticles, SITE_URL } from "../lib/siteRoutes";
 import { customChallengeCoinsCost } from "./customChallengeCoinsCost";
 import { customHatPatchesLooseOrFinished } from "./customHatPatchesLooseOrFinished";
@@ -122,6 +123,7 @@ const customGraduationMedalsSchoolAwards = {
 };
 
 export const blogArticles = {
+  "how-to-put-on-a-belt-buckle": rodeoBuckleGuide,
   "custom-beer-tokens-redemption-value": customBeerTokensRedemptionValue,
   "how-to-wear-a-lapel-pin": howToWearALapelPin,
   "breast-cancer-awareness-pins-style-guide": breastCancerAwarenessPinsStyleGuide,
