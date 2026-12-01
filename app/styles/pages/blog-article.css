@@ -244,6 +244,7 @@
   max-height: 480px;
 }
 
+#custom-bag-charms-food-brands .blog-article-header > .blog-article-hero-image,
 #how-to-put-on-a-belt-buckle .blog-article-header > .blog-article-hero-image,
 #custom-metal-keychain-materials .blog-article-header > .blog-article-hero-image.blog-article-natural-image {
   width: calc(100% + (2 * var(--article-pad)));
@@ -2572,5 +2573,70 @@
 @media (max-width: 700px) {
   #how-to-wear-a-lapel-pin .lapel-pin-photo-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+#custom-bag-charms-food-brands .blog-article-with-toc {
+  min-width: 0;
+}
+
+#custom-bag-charms-food-brands .blog-article-hero-image {
+  margin-bottom: 0;
+}
+
+#custom-bag-charms-food-brands .blog-article-hero-image figcaption {
+  padding: 10px var(--article-pad);
+}
+
+#custom-bag-charms-food-brands .food-charm-example {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+#custom-bag-charms-food-brands .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+#custom-bag-charms-food-brands .blog-table-wrap {
+  width: 100%;
+  margin-inline: 0;
+}
+
+#custom-bag-charms-food-brands .blog-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+#custom-bag-charms-food-brands .blog-table th,
+#custom-bag-charms-food-brands .blog-table td {
+  overflow-wrap: anywhere;
+}
+
+#custom-bag-charms-food-brands .food-charm-inquiry {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  #custom-bag-charms-food-brands .blog-article-header {
+    margin-inline: -16px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  #custom-bag-charms-food-brands .blog-article-hero-image img {
+    border-radius: 0;
+  }
+
+  #custom-bag-charms-food-brands .blog-table th,
+  #custom-bag-charms-food-brands .blog-table td {
+    padding: 10px 7px;
   }
 }

@@ -1,3 +1,4 @@
+import { foodBrandBagCharmsArticleHtml, foodBrandBagCharmsCardHtml } from "./foodBrandBagCharms";
 import { rodeoBuckleGuideArticleHtml } from "./rodeoBuckleGuide";
 import StaticPage from "../components/StaticPage";
 import { footerHtml } from "../components/footerHtml";
@@ -75,6 +76,7 @@ export const blogHtml = String.raw`
           <button type="button" data-blog-category="Holidays" data-blog-category-pinned="true">Holidays</button>
         </div>
         <div class="blog-card-grid">
+          ${foodBrandBagCharmsCardHtml}
           <a class="blog-feature-card" href="/blog/how-to-put-on-a-belt-buckle" data-card-image-fit="full" data-blog-category="Custom Belt Buckle" aria-label="Read How to Put On a Belt Buckle?">
             <img src="/assets/images/rodeo-horse-trophy-buckle-worn.webp" srcset="/assets/images/rodeo-horse-trophy-buckle-worn-640.webp 640w, /assets/images/rodeo-horse-trophy-buckle-worn.webp 1600w" sizes="(max-width:680px) 94vw, 480px" data-use-original="true" width="1600" height="900" alt="Oval horse trophy buckle worn on a brown leather belt">
             <div class="blog-feature-body"><div class="blog-feature-meta"><span>Custom Belt Buckle</span><span>Wearing Guide</span></div><h2>How to Put On a Belt Buckle?</h2><p>Check whether your strap fits, attach a western buckle with snaps or Chicago screws and fasten it at your waist.</p><span class="blog-feature-link">Read More</span></div>
@@ -507,6 +509,7 @@ export const blogHtml = String.raw`
     ${customBeltBuckleDesignGuideArticleHtml}
     ${customNavyBeltBucklesUniformKeepsakesArticleHtml}
     ${breastCancerAwarenessPinsStyleGuideArticleHtml}
+    ${foodBrandBagCharmsArticleHtml}
     ${rodeoBuckleGuideArticleHtml}
     ${customBeerTokensRedemptionValueArticleHtml}
     ${howToWearALapelPinArticleHtml}

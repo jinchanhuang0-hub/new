@@ -1,3 +1,4 @@
+import { foodBrandBagCharms } from "./foodBrandBagCharms";
 import { rodeoBuckleGuide } from "./rodeoBuckleGuide";
 import { blogArticles as existingBlogArticles, SITE_URL } from "../lib/siteRoutes";
 import { customChallengeCoinsCost } from "./customChallengeCoinsCost";
@@ -123,6 +124,7 @@ const customGraduationMedalsSchoolAwards = {
 };
 
 export const blogArticles = {
+  "custom-bag-charms-food-brands": foodBrandBagCharms,
   "how-to-put-on-a-belt-buckle": rodeoBuckleGuide,
   "custom-beer-tokens-redemption-value": customBeerTokensRedemptionValue,
   "how-to-wear-a-lapel-pin": howToWearALapelPin,
