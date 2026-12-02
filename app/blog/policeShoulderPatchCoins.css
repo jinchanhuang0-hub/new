@@ -1,0 +1,77 @@
+#police-challenge-coins-shoulder-patch .blog-article-with-toc {
+  min-width: 0;
+}
+
+#police-challenge-coins-shoulder-patch .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+#police-challenge-coins-shoulder-patch .blog-article-hero-image figcaption {
+  padding: 10px var(--article-pad);
+}
+
+#police-challenge-coins-shoulder-patch .patch-lettering-example {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.patch-diagram-link {
+  display: block;
+}
+
+.patch-diagram-link span {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+#police-challenge-coins-shoulder-patch .patch-wording-table {
+  min-width: 0;
+  width: 100%;
+}
+
+.patch-mobile-label {
+  display: none;
+}
+
+#police-challenge-coins-shoulder-patch .patch-inquiry {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .patch-clearance-figure picture {
+    max-width: 350px;
+    margin-inline: auto;
+  }
+
+  #police-challenge-coins-shoulder-patch .blog-table-wrap {
+    margin-inline: 0;
+  }
+
+  .patch-wording-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .patch-wording-table,
+  .patch-wording-table tbody,
+  .patch-wording-table tr,
+  .patch-wording-table tbody th,
+  .patch-wording-table td {
+    display: block;
+  }
+
+  .patch-wording-table .patch-mobile-label {
+    display: block;
+    font-weight: 700;
+  }
+}

@@ -1,9 +1,9 @@
 import JsonLd from "../components/JsonLd";
 import StaticPage from "../components/StaticPage";
-import { blogHtml } from "./content";
+import { blogHtml } from "./publishedContent";
 import { buildBlogIndexHtml } from "../lib/htmlSections";
 import { SITE_URL } from "../lib/siteRoutes";
-import { blogArticles } from "./articles";
+import { blogArticles } from "./publishedArticles";
 import { BLOG_ITEMS_PER_PAGE } from "./config";
 import { permanentRedirect } from "next/navigation";
 

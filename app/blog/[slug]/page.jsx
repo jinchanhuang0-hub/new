@@ -6,14 +6,14 @@ import BlogArticleRepair from "./BlogArticleRepair";
 import BlogInquiryEffects from "../../components/BlogInquiryEffects";
 import { buildRelatedBlogsHtml } from "./RelatedBlogs";
 import JsonLd from "../../components/JsonLd";
-import { blogHtml } from "../content";
+import { blogHtml } from "../publishedContent";
 import { buildBlogArticleHtml } from "../../lib/htmlSections";
 import {
   buildBlogAuthorSchema,
   normalizeSiteHtml,
   SITE_URL,
 } from "../../lib/siteRoutes";
-import { blogArticles } from "../articles";
+import { blogArticles } from "../publishedArticles";
 
 export const dynamicParams = false;
 

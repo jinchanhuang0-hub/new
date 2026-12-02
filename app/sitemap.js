@@ -4,7 +4,7 @@ import {
   productItemCategoryKey,
   SITE_URL,
 } from "./lib/siteRoutes";
-import { blogArticles } from "./blog/articles";
+import { blogArticles } from "./blog/publishedArticles";
 
 import { productLastModified, categoryLastModified, catalogLastModified } from "./lib/productDates";
 

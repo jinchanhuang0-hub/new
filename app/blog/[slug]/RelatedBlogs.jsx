@@ -1,4 +1,4 @@
-import { blogArticles } from "../articles";
+import { blogArticles } from "../publishedArticles";
 
 const decodeHtml = (value = "") =>
   value
