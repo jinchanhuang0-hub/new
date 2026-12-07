@@ -120,6 +120,7 @@ export const customGraduationMedalsSchoolAwardsArticleHtml = String.raw`
             </div>
             <p>The difference between 195 and 180 medals in the two combined arrangements is not merely a purchasing detail. Under C1, each honoree receives two separate keepsakes. Under C2, the honor version takes the place of the standard medal. That decision may affect how awards are announced and presented onstage.</p>
             <p>Before determining quantities, the committee should confirm whether students can receive multiple honors, whether each honor requires a separate medal, and how the presentation will work alongside diplomas and other graduation accessories. A clear recognition plan provides a more reliable basis for choosing medal versions than simply estimating the total graduating class.</p>
+            <p>For the 15 honor medals in this example, <a href="/blog/top-custom-medal-manufacturers">compare suppliers’ minimum orders</a> before choosing a separate mold or a printed insert.</p>
 
             <h2 id="frequently-asked-questions-about-school-graduation-medals">Frequently Asked Questions About School Graduation Medals</h2>
             <div class="blog-faq">

@@ -83,6 +83,7 @@ export const customMedalDesignProofChecklistArticleHtml = String.raw`
 
           <h2 id="artwork-and-quotation">1. Read the artwork together with the quotation</h2>
           <p>Start by separating what the drawing shows from what has already been agreed elsewhere. We confirm the base metal during quotation. Its absence from the artwork does not mean the material is undecided; check the quotation if you need to verify it.</p>
+          <p>If you’re still <a href="/blog/top-custom-medal-manufacturers">comparing custom medal suppliers</a>, ask each one to identify the base metal, finish and tooling fees on the quote.</p>
           <p>The example proof specifies a width and height of 65 mm and a thickness of 3 mm. Read the dimension arrows as well as the numbers. If it is unclear whether a measurement includes an attachment, ask before approving.</p>
           <p>Gold, silver, or bronze coloring on a proof describes an appearance; it does not establish the underlying metal or precious-metal content. Confirm the agreed finish separately. For broader choices before the proof stage, see our <a href="/blog/custom-marathon-medals-guide">custom marathon medals guide</a>.</p>
           <p>Do not estimate thickness from a shaded front view. Use the stated measurement and any side view provided. If the written specification and the illustration seem inconsistent, flag the difference so it can be resolved before approval.</p>

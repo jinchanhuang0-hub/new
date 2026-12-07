@@ -1,6 +1,8 @@
 import { blogHtml as catalogHtml } from "./content";
 import { policeShoulderPatchCoinsArticleHtml, policeShoulderPatchCoinsCardHtml } from "./policeShoulderPatchCoins";
+import { medalManufacturersArticleHtml, medalManufacturersCardHtml } from "./topCustomMedalManufacturers";
 import "./policeShoulderPatchCoins.css";
+import "./topCustomMedalManufacturers.css";
 
 const patchGuide = "/blog/police-challenge-coins-shoulder-patch";
 
@@ -20,5 +22,5 @@ const linkedCatalog = catalogHtml
   );
 
 export const blogHtml = linkedCatalog
-  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${policeShoulderPatchCoinsCardHtml}`)
-  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n</main>`);
+  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
+  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n</main>`);

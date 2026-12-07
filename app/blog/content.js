@@ -2180,6 +2180,7 @@ export const blogHtml = String.raw`
 
         <h3>Medals for Awards and Competitions</h3>
         <p><a href="/products/custom-medals">Custom medals</a> are used for sports competitions, award ceremonies, charity events, schools, universities and commemorative programs. Buyers usually focus on size, weight, ribbon quality, plating color and whether the design needs 2D or 3D relief. A reliable custom medals supplier should help adjust the artwork so important details remain clear after molding and plating.</p>
+        <p>For projects that need a custom mold, <a href="/blog/top-custom-medal-manufacturers">compare medal manufacturers</a> by forming method, minimum order and production time.</p>
 
         <h3>Challenge Coins for Recognition Programs</h3>
         <p><a href="/products/custom-challenge-coins">Challenge coins</a> are popular with military groups, police and fire departments, corporate teams and membership organizations. They often include double-sided artwork, antique plating, edge text, numbering and presentation packaging. Because challenge coins are frequently kept for years, buyers should pay close attention to metal thickness, relief depth, enamel accuracy and edge finishing. If you want to understand the dedicated coin workflow, read our guide on <a href="/blog/how-custom-challenge-coins-are-made">how custom challenge coins are made</a>.</p>
