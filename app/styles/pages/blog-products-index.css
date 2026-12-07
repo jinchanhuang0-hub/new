@@ -240,6 +240,16 @@
   padding: 10px;
 }
 
+/* Match this panoramic cover to its native ratio. */
+.blog-feature-card[href="/blog/top-custom-medal-manufacturers"] .blog-feature-media {
+  aspect-ratio: 2048 / 682;
+  padding: 0;
+}
+
+.blog-feature-card[href="/blog/top-custom-medal-manufacturers"] .blog-feature-media img {
+  object-fit: cover;
+}
+
 .blog-feature-card[data-card-image-fit="full"] img {
   object-fit: cover;
   object-position: center;
