@@ -6,8 +6,8 @@ const articleSizes = "(max-width: 640px) 100vw, (max-width: 980px) calc(100vw - 
 const coverTitle = "Custom Metal Medals and Ribbons by Unique Pin";
 
 export const topCustomMedalManufacturers = {
-  title: "Top 10 Custom Medal Manufacturers & Suppliers Compared",
-  headline: "Top 10 Custom Medal Manufacturers and Suppliers",
+  title: "Top 10 Custom Medal Manufacturers & Suppliers",
+  headline: "Top 10 Custom Medal Manufacturers & Suppliers Compared",
   description: "Need a custom mold or a printed insert? Compare 10 medal manufacturers and suppliers by order minimums, metal finishes, tooling costs and production times.",
   author: "Sunny Huang",
   authorType: "Person",
