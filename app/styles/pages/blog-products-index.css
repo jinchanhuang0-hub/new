@@ -240,14 +240,14 @@
   padding: 10px;
 }
 
-/* Match this panoramic cover to its native ratio. */
+/* Crop this panoramic image without changing the shared card ratio. */
 .blog-feature-card[href="/blog/top-custom-medal-manufacturers"] .blog-feature-media {
-  aspect-ratio: 2048 / 682;
   padding: 0;
 }
 
-.blog-feature-card[href="/blog/top-custom-medal-manufacturers"] .blog-feature-media img {
+.blog-feature-card[href="/blog/top-custom-medal-manufacturers"][data-card-image-fit="contain"] .blog-feature-media img {
   object-fit: cover;
+  object-position: 34% center;
 }
 
 .blog-feature-card[data-card-image-fit="full"] img {
