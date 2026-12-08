@@ -2,6 +2,11 @@
 // product content changes materially; add every newly published product here.
 export const productLastModified = {
   "blank-double-sided-coins-light-gold-brass-tone": "2026-11-04",
+  "custom-pickleball-medals": "2026-12-08",
+  "custom-pickleball-championship-medal": "2026-12-08",
+  "custom-smash-volley-pickleball-medal": "2026-12-08",
+  "custom-summer-slam-pickleball-medal": "2026-12-08",
+  "custom-pickleball-open-shield-medal": "2026-12-08",
   "custom-thanksgiving-5k-medal-antique-gold-finish": "2026-11-04",
   "custom-5k-turkey-trot-medal-printed-ribbon": "2026-11-04",
   // Added in 97744e8 (35 products).
