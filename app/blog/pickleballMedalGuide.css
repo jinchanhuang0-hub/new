@@ -1,0 +1,270 @@
+/* Keep the supplied landscape diagrams and square product photographs uncropped. */
+#pickleball-medal-insert-vs-full-design .blog-article-with-toc {
+  min-width: 0;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article-toc {
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+}
+
+#pickleball-medal-insert-vs-full-design :is(h1, h2, h3, p, li, summary, a) {
+  overflow-wrap: anywhere;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article p {
+  max-width: none;
+  text-align: left;
+  hyphens: none;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-quick-answer {
+  padding: clamp(16px, 2vw, 24px);
+  color: var(--navy);
+  background: #eff5fc;
+  margin: 18px 0 24px;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-quick-answer p {
+  margin: 6px 0 0;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article-image img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 0;
+  box-shadow: none;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article-hero-image {
+  max-width: none;
+  margin: 0 calc(-1 * var(--article-pad)) 0;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article-hero-image img {
+  border: 0;
+  border-radius: 0;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-article-hero-image figcaption {
+  margin: 0;
+  padding: 12px 16px;
+  background: white;
+  color: #425673;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-diagram {
+  max-width: 900px;
+  margin: 24px auto;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-diagram a {
+  display: block;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-diagram a > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #0d507f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-product {
+  width: 100%;
+  max-width: 520px;
+  margin: 22px auto 30px;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-steps {
+  padding-left: 1.6em;
+  margin: 14px 0 24px;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-steps li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-steps li::marker {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+#pickleball-medal-insert-vs-full-design .blog-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-table :is(th, td) {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  padding: 14px 16px;
+}
+
+#pickleball-medal-insert-vs-full-design .blog-table tbody th {
+  background: transparent;
+  font-weight: 700;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-column {
+  display: none;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-faq {
+  margin: 32px 0;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-faq details {
+  border-bottom: 1px solid #d1deed;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-faq summary {
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 16px 0;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-inquiry {
+  padding: clamp(16px, 3vw, 28px);
+  border-left: 4px solid var(--yellow);
+  background: #edf4fc;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-inquiry p {
+  margin: 0 0 16px;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 13px 22px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 6px;
+}
+
+#pickleball-medal-insert-vs-full-design .pb-button:hover {
+  background: #174c80;
+}
+
+#pickleball-medal-insert-vs-full-design :is(a, summary):focus-visible {
+  outline: 3px solid #2472a3;
+  outline-offset: 3px;
+}
+
+/* Each row becomes a labelled comparison card on narrow screens. */
+@media (max-width: 720px) {
+  #pickleball-medal-insert-vs-full-design .blog-table-wrap {
+    margin: 20px 0 24px;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table,
+  #pickleball-medal-insert-vs-full-design .blog-table :is(tbody, tr, tbody th, td) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table tbody tr {
+    margin-bottom: 14px;
+    background: white;
+    border: 1px solid #d1deed;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table tbody th {
+    padding: 12px 15px;
+    background: #edf4fc;
+    font-size: 17px;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table td {
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 0;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-table td + td {
+    padding-top: 0;
+    padding-bottom: 14px;
+  }
+
+  #pickleball-medal-insert-vs-full-design .pb-column {
+    display: block;
+    color: #465e7a;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-mobile-toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-article :is(p, li) {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-article h2 {
+    font-size: clamp(22px, 5.8vw, 26px);
+    line-height: 1.25;
+  }
+
+  #pickleball-medal-insert-vs-full-design .pb-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 640px) {
+  #pickleball-medal-insert-vs-full-design .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  #pickleball-medal-insert-vs-full-design .blog-article-header {
+    --article-pad: 16px;
+    padding-inline: var(--article-pad);
+    margin-inline: -16px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}

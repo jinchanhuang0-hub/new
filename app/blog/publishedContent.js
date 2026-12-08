@@ -1,6 +1,8 @@
 import { blogHtml as catalogHtml } from "./content";
 import { policeShoulderPatchCoinsArticleHtml, policeShoulderPatchCoinsCardHtml } from "./policeShoulderPatchCoins";
 import { medalManufacturersArticleHtml, medalManufacturersCardHtml } from "./topCustomMedalManufacturers";
+import { pickleballMedalCardHtml, pickleballMedalArticleHtml } from "./pickleballMedalGuide";
+import "./pickleballMedalGuide.css";
 import "./policeShoulderPatchCoins.css";
 import "./topCustomMedalManufacturers.css";
 
@@ -22,5 +24,5 @@ const linkedCatalog = catalogHtml
   );
 
 export const blogHtml = linkedCatalog
-  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
-  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n</main>`);
+  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
+  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n</main>`);
