@@ -134,6 +134,7 @@ export const customMetalKeychainSizeAttachmentGuideArticleHtml = String.raw`
               </tbody>
             </table>
           </div>
+          <p>For a fabric tag that riders carry in a jacket, see <a href="/blog/motorcycle-key-tag-length">how to choose a motorcycle key tag length for gloved hands</a>.</p>
           <figure class="blog-article-image blog-article-natural-image blog-article-use-case-image">
             <img src="/assets/images/metal-keychain-attachment-use-cases.webp?v=20260817-2" width="1200" height="800" loading="lazy" decoding="async" alt="Metal keychain attachment options for corporate gifts souvenirs bags and automotive use">
             <figcaption>Attachment and body choices should follow how the keychain is carried, removed or handled.</figcaption>

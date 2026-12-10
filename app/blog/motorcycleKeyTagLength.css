@@ -1,0 +1,75 @@
+#motorcycle-key-tag-length .blog-article-with-toc {
+  min-width: 0;
+}
+
+#motorcycle-key-tag-length .blog-article-image {
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
+}
+
+#motorcycle-key-tag-length .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  padding: 0;
+}
+
+#motorcycle-key-tag-length figcaption {
+  color: #415570;
+  line-height: 1.5;
+}
+
+#motorcycle-key-tag-length figcaption a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+#motorcycle-key-tag-length .blog-article p {
+  max-width: none;
+  text-align: left;
+  hyphens: none;
+}
+
+#motorcycle-key-tag-length .blog-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+#motorcycle-key-tag-length .blog-table :is(th, td) {
+  padding: clamp(8px, 2vw, 16px);
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+
+#motorcycle-key-tag-length :is(blockquote, .key-tag-inquiry) {
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: #edf4fc;
+  border-left: 3px solid var(--navy);
+}
+
+#motorcycle-key-tag-length blockquote p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  #motorcycle-key-tag-length .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  #motorcycle-key-tag-length .blog-table :is(th, td) {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  #motorcycle-key-tag-length :is(h1, h2, h3) {
+    overflow-wrap: break-word;
+  }
+}

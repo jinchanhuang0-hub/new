@@ -1,3 +1,5 @@
+import { motorcycleKeyTagCardHtml, motorcycleKeyTagArticleHtml } from "./motorcycleKeyTagLength";
+import "./motorcycleKeyTagLength.css";
 import { blogHtml as catalogHtml } from "./content";
 import { policeShoulderPatchCoinsArticleHtml, policeShoulderPatchCoinsCardHtml } from "./policeShoulderPatchCoins";
 import { medalManufacturersArticleHtml, medalManufacturersCardHtml } from "./topCustomMedalManufacturers";
@@ -24,5 +26,5 @@ const linkedCatalog = catalogHtml
   );
 
 export const blogHtml = linkedCatalog
-  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
-  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n</main>`);
+  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${motorcycleKeyTagCardHtml}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
+  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n${motorcycleKeyTagArticleHtml}\n</main>`);

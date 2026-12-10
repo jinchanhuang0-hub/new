@@ -85,7 +85,7 @@ export const keychainAttachmentsGuideArticleHtml = String.raw`
             <h2 id="choose-the-attachment-by-use-not-by-name">Choose the Attachment by Use, Not by Name</h2>
             <p>Start with the place where the product will be carried:</p>
             <ul class="blog-list">
-              <li><strong>Everyday key set:</strong> compare a split ring with the number and type of keys expected.</li>
+              <li><strong>Everyday key set:</strong> compare a split ring with the number and type of keys expected. For riding clubs, compare <a href="/blog/motorcycle-key-tag-length">4-inch and 5-inch woven motorcycle key tags</a> in the jacket pocket members use most.</li>
               <li><strong>Bag charm or zipper accessory:</strong> consider a lobster or swivel clasp that fits the receiving loop.</li>
               <li><strong>Retail or event merchandise:</strong> review orientation, balanced appearance and packaging.</li>
               <li><strong>Phone or compact device:</strong> use a loop only when it fits the actual slot.</li>

@@ -1,9 +1,11 @@
+import { motorcycleKeyTagLength } from "./motorcycleKeyTagLength";
 import { pickleballMedalGuide } from "./pickleballMedalGuide";
 import { topCustomMedalManufacturers } from "./topCustomMedalManufacturers";
 import { blogArticles as catalog } from "./articles";
 import { policeShoulderPatchCoins } from "./policeShoulderPatchCoins";
 
 export const blogArticles = {
+  "motorcycle-key-tag-length": motorcycleKeyTagLength,
   "pickleball-medal-insert-vs-full-design": pickleballMedalGuide,
   "top-custom-medal-manufacturers": topCustomMedalManufacturers,
   "police-challenge-coins-shoulder-patch": policeShoulderPatchCoins,
