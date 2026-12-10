@@ -903,10 +903,10 @@ const blogArticleData = {
     ],
   },
   "finisher-medals-vs-placement-medals": {
-    title: "What Is a Finisher Medal? Finisher vs Race Awards",
-    headline: "Finisher Medals vs Race Awards: How to Plan Your Medal Structure",
+    title: "What Is a Finisher Medal and Who Gets One?",
+    headline: "Finisher Medals vs. Placement Medals: Who Gets Which Award?",
     description:
-      "What does a finisher medal mean? Compare finisher medals with placement, age-group and participation awards, and plan your race medal program.",
+      "Does the overall winner also get a finisher medal? See who qualifies for each race award and when overall winners can also receive age-group awards.",
     author: "Sunny Huang",
     authorType: "Person",
     datePublished: "2026-08-20",

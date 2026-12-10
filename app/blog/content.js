@@ -2530,13 +2530,12 @@ export const blogHtml = String.raw`
         <div class="container blog-article blog-article-with-toc">
         <header class="blog-article-header">
           <a class="blog-back-link" href="/blog">Back to Blog</a>
-          <h1>Finisher Medals vs Race Awards: How to Plan Your Medal Structure</h1>
+          <h1>Finisher Medals vs. Placement Medals: Who Gets Which Award?</h1>
+          <p>A finisher medal recognizes a runner who completes a race under its published rules. At a 5K that awards medals to all finishers, the first and last eligible runners each receive one. The winner may also earn an overall award. Whether that runner also receives an age-group award depends on the race’s policy.</p>
           <figure class="blog-article-image blog-article-hero-image blog-article-natural-image">
             <img src="/assets/images/finisher-vs-placement-medals.webp" width="1672" height="941" fetchpriority="high" decoding="async" alt="Finisher medals and placement medals prepared for a race event">
             <figcaption>Finisher and placement medals prepared for race-day award distribution.</figcaption>
           </figure>
-          <p>Race organizers often need to recognize both eligible completion and competitive results. A clear medal structure helps participants understand each award and allows staff to calculate quantities, label inventory and manage race-day distribution.</p>
-          <p>Start with eligibility, then calculate quantities and decide how each award will be identified and distributed. The comparison below separates completion, placement, age-group and participation awards.</p>
         </header>
 
         <h2 id="what-does-a-finisher-medal-mean">What Does a Finisher Medal Mean?</h2>
