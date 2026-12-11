@@ -1,0 +1,134 @@
+.opener-guide .blog-article-with-toc {
+  min-width: 0;
+}
+
+.opener-guide .blog-article p {
+  max-width: none;
+  text-align: left;
+  hyphens: none;
+}
+
+.opener-guide .blog-article-image,
+.opener-guide .blog-article-header > .blog-article-hero-image {
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
+}
+
+.opener-guide .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  padding: 0;
+}
+
+.opener-guide figcaption a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+.opener-guide .blog-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.opener-guide .blog-table :is(th, td) {
+  padding: 14px 16px;
+  line-height: 1.55;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.opener-guide .opener-column {
+  display: none;
+}
+
+.opener-guide .opener-faq details {
+  border-bottom: 1px solid #d1deed;
+}
+
+.opener-guide .opener-faq summary {
+  cursor: pointer;
+  padding-block: 12px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.opener-guide .opener-inquiry {
+  padding: 16px 20px;
+  background: #edf4fc;
+  border-left: 3px solid var(--navy);
+}
+
+@media (max-width: 720px) {
+  .opener-guide .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    box-sizing: border-box;
+    padding-inline: 16px;
+  }
+
+  .opener-guide .blog-table-wrap {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .opener-guide .blog-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .opener-guide .blog-table,
+  .opener-guide .blog-table :is(tbody, tr, tbody th, td) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .opener-guide .blog-table tbody tr {
+    margin-bottom: 14px;
+    background: white;
+    border: 1px solid #d1deed;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .opener-guide .blog-table tbody th {
+    background: #edf4fc;
+    color: var(--navy);
+  }
+
+  .opener-guide .blog-table :is(tbody th, td) {
+    border: 0;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .opener-guide .opener-column {
+    display: block;
+    color: #425673;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .opener-guide .blog-mobile-toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .opener-guide figcaption a {
+    align-content: center;
+    min-height: 44px;
+  }
+}

@@ -1,3 +1,5 @@
+import { magneticBottleOpenerCardHtml, magneticBottleOpenerArticleHtml } from "./magneticBottleOpenerGuide";
+import "./magneticBottleOpenerGuide.css";
 import { motorcycleKeyTagCardHtml, motorcycleKeyTagArticleHtml } from "./motorcycleKeyTagLength";
 import "./motorcycleKeyTagLength.css";
 import { blogHtml as catalogHtml } from "./content";
@@ -26,5 +28,5 @@ const linkedCatalog = catalogHtml
   );
 
 export const blogHtml = linkedCatalog
-  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${motorcycleKeyTagCardHtml}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
-  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n${motorcycleKeyTagArticleHtml}\n</main>`);
+  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${magneticBottleOpenerCardHtml}\n${motorcycleKeyTagCardHtml}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
+  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n${motorcycleKeyTagArticleHtml}\n${magneticBottleOpenerArticleHtml}\n</main>`);
