@@ -8,11 +8,19 @@
   hyphens: none;
 }
 
-.opener-guide .blog-article-image,
-.opener-guide .blog-article-header > .blog-article-hero-image {
-  width: 100%;
-  max-width: 100%;
+.opener-guide .blog-article-header {
+  padding-inline: var(--article-pad);
+  border-inline: 0;
+}
+
+.opener-guide .blog-article-image {
+  width: auto;
+  max-width: none;
   margin: 24px 0;
+}
+
+.opener-guide .blog-article-header > .blog-article-hero-image {
+  margin-inline: calc(-1 * var(--article-pad));
 }
 
 #magnetic-bottle-opener-fridge-storage-mounted-use .blog-article-image img {
@@ -21,8 +29,10 @@
   height: auto;
   max-height: none;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
+  object-fit: cover;
   padding: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .opener-guide figcaption a {
@@ -64,13 +74,33 @@
   border-left: 3px solid var(--navy);
 }
 
-@media (max-width: 720px) {
-  .opener-guide .blog-article-shell > .blog-article-with-toc {
-    width: 100%;
-    box-sizing: border-box;
-    padding-inline: 16px;
+@media (max-width: 980px) {
+  .opener-guide {
+    --opener-text-gutter: clamp(16px, 3vw, 24px);
   }
 
+  .opener-guide .blog-article-shell,
+  .opener-guide .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .opener-guide .blog-article-main,
+  .opener-guide .blog-article-image figcaption {
+    padding-inline: var(--opener-text-gutter);
+  }
+
+  .opener-guide .blog-article-main > .blog-article-image {
+    margin-inline: calc(-1 * var(--opener-text-gutter));
+  }
+
+  .opener-guide .blog-mobile-toc {
+    margin-inline: var(--opener-text-gutter);
+  }
+}
+
+@media (max-width: 720px) {
   .opener-guide .blog-table-wrap {
     border: 0;
     border-radius: 0;
