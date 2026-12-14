@@ -1,3 +1,4 @@
+import { topCustomKeychainManufacturers } from "./topCustomKeychainManufacturers";
 import { patchManufacturerGuide } from "./patchManufacturerGuide";
 import { magneticBottleOpenerGuide } from "./magneticBottleOpenerGuide";
 import { motorcycleKeyTagLength } from "./motorcycleKeyTagLength";
@@ -7,6 +8,7 @@ import { blogArticles as catalog } from "./articles";
 import { policeShoulderPatchCoins } from "./policeShoulderPatchCoins";
 
 export const blogArticles = {
+  [topCustomKeychainManufacturers.slug]: topCustomKeychainManufacturers,
   "how-to-choose-a-patch-manufacturer": patchManufacturerGuide,
   "magnetic-bottle-opener-fridge-storage-mounted-use": magneticBottleOpenerGuide,
   "motorcycle-key-tag-length": motorcycleKeyTagLength,

@@ -1,3 +1,5 @@
+import { keychainManufacturersCardHtml, keychainManufacturersArticleHtml } from "./topCustomKeychainManufacturers";
+import "./topCustomKeychainManufacturers.css";
 import { patchManufacturerCardHtml, patchManufacturerArticleHtml } from "./patchManufacturerGuide";
 import "./patchManufacturerGuide.css";
 import { magneticBottleOpenerCardHtml, magneticBottleOpenerArticleHtml } from "./magneticBottleOpenerGuide";
@@ -30,5 +32,5 @@ const linkedCatalog = catalogHtml
   );
 
 export const blogHtml = linkedCatalog
-  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${patchManufacturerCardHtml}\n${magneticBottleOpenerCardHtml}\n${motorcycleKeyTagCardHtml}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
-  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n${motorcycleKeyTagArticleHtml}\n${magneticBottleOpenerArticleHtml}\n${patchManufacturerArticleHtml}\n</main>`);
+  .replace('<div class="blog-card-grid">', (grid) => `${grid}\n${keychainManufacturersCardHtml}\n${patchManufacturerCardHtml}\n${magneticBottleOpenerCardHtml}\n${motorcycleKeyTagCardHtml}\n${pickleballMedalCardHtml}\n${medalManufacturersCardHtml}\n${policeShoulderPatchCoinsCardHtml}`)
+  .replace("</main>", () => `${policeShoulderPatchCoinsArticleHtml}\n${medalManufacturersArticleHtml}\n${pickleballMedalArticleHtml}\n${motorcycleKeyTagArticleHtml}\n${magneticBottleOpenerArticleHtml}\n${patchManufacturerArticleHtml}\n${keychainManufacturersArticleHtml}\n</main>`);

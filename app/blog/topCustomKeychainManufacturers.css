@@ -1,0 +1,301 @@
+.keychain-sourcing .blog-article-with-toc {
+  min-width: 0;
+}
+
+.keychain-sourcing .blog-article-toc {
+  max-height: calc(100dvh - 136px);
+  overflow-y: auto;
+}
+
+.keychain-sourcing .blog-article-toc a {
+  padding-block: 5px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.keychain-sourcing .blog-article p {
+  max-width: none;
+  text-align: left;
+  hyphens: none;
+}
+
+.keychain-sourcing .blog-article-header {
+  max-width: none;
+  padding-inline: var(--article-pad);
+}
+
+.keychain-sourcing .blog-article-header > .blog-article-hero-image {
+  --kc-banner-ratio: 1841 / 499;
+  margin: 24px calc(-1 * var(--article-pad));
+  max-width: none;
+}
+
+.keychain-sourcing .blog-article-main > h2 {
+  margin-top: clamp(36px, 4vw, 52px);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.keychain-sourcing .kc-title {
+  color: var(--navy);
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.keychain-sourcing .kc-note {
+  color: #485f78;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.keychain-sourcing .kc-site {
+  margin: 18px 0 24px;
+}
+
+#top-10-custom-keychain-manufacturers .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--kc-banner-ratio, auto);
+  max-height: none;
+  object-fit: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.keychain-sourcing .kc-site a {
+  display: block;
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+.keychain-sourcing .kc-site img {
+  outline: 1px solid #d9e3ef;
+  outline-offset: -1px;
+}
+
+.keychain-sourcing .kc-credit {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: #485f78;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.keychain-sourcing .kc-credit strong {
+  color: var(--navy);
+}
+
+.keychain-sourcing .blog-article-main > .kc-sample {
+  max-width: 360px;
+  margin: 16px auto 24px;
+}
+
+.keychain-sourcing .kc-sample figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #485f78;
+}
+
+.keychain-sourcing .blog-table-wrap {
+  margin: 0 0 24px;
+}
+
+.keychain-sourcing .blog-table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.keychain-sourcing .blog-table :is(th, td) {
+  padding: 13px clamp(10px, 1.05vw, 16px);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.keychain-sourcing .blog-table tbody th {
+  background: transparent;
+}
+
+.keychain-sourcing .kc-compare thead th:first-child { width: 23%; }
+.keychain-sourcing .kc-compare thead th:nth-child(2) { width: 21%; }
+.keychain-sourcing .kc-compare thead th:nth-child(3) { width: 19%; }
+
+.keychain-sourcing .kc-pricing :is(td, thead th:not(:first-child)) {
+  text-align: right;
+}
+
+.keychain-sourcing .kc-pricing td:last-child {
+  font-weight: 700;
+}
+
+.keychain-sourcing .kc-label {
+  display: none;
+}
+
+.keychain-sourcing .blog-inquiry-cta {
+  margin-block: 36px 0;
+  max-width: none;
+}
+
+.keychain-sourcing .blog-inquiry-cta .kc-title {
+  margin-bottom: 10px;
+}
+
+.keychain-sourcing .blog-inquiry-cta .btn {
+  min-height: 48px;
+  text-align: center;
+  white-space: normal;
+}
+
+.keychain-sourcing :is(a, summary):focus-visible {
+  outline: 3px solid #17649f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1140px) {
+  .keychain-sourcing .blog-article-header > .blog-article-hero-image {
+    --kc-banner-ratio: 1137 / 359;
+  }
+}
+
+@media (max-width: 640px) {
+  .keychain-sourcing .blog-article-header > .blog-article-hero-image {
+    --kc-banner-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 980px) {
+  .keychain-sourcing {
+    --kc-gutter: clamp(16px, 3vw, 24px);
+  }
+
+  .keychain-sourcing .blog-article-shell,
+  .keychain-sourcing .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .keychain-sourcing .blog-article-header {
+    --article-pad: var(--kc-gutter);
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .keychain-sourcing .blog-article-main,
+  .keychain-sourcing .kc-credit {
+    padding-inline: var(--kc-gutter);
+  }
+
+  .keychain-sourcing .blog-article-main > .kc-site {
+    margin-inline: calc(-1 * var(--kc-gutter));
+  }
+
+  .keychain-sourcing .blog-mobile-toc {
+    margin-inline: var(--kc-gutter);
+  }
+
+  .keychain-sourcing .blog-mobile-toc a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .keychain-sourcing .blog-article-main > h2 {
+    font-size: clamp(22px, 5.6vw, 26px);
+    line-height: 1.25;
+  }
+
+  .keychain-sourcing .blog-article-header h1 {
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .keychain-sourcing .blog-inquiry-cta {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 16px;
+  }
+
+  .keychain-sourcing .blog-inquiry-cta .btn {
+    width: 100%;
+  }
+
+  /* Keep the column headers available to screen readers as rows stack. */
+  .keychain-sourcing .blog-table-wrap {
+    overflow: visible;
+    box-shadow: none;
+    background: transparent;
+    border: 0;
+  }
+
+  .keychain-sourcing .blog-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .keychain-sourcing .blog-table,
+  .keychain-sourcing .blog-table :is(tbody, tr, tbody th, td) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .keychain-sourcing .blog-table tbody tr {
+    margin-bottom: 14px;
+    border: 1px solid #cfdceb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .keychain-sourcing .blog-table tbody th {
+    background: #edf4fc;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .keychain-sourcing .kc-compare th a,
+  .keychain-sourcing .kc-pricing tbody th {
+    display: block;
+    padding: 12px 15px;
+    text-align: left;
+  }
+
+  .keychain-sourcing .blog-table td {
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+
+  .keychain-sourcing .kc-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: #465f7b;
+    text-align: left;
+  }
+
+  .keychain-sourcing .kc-pricing td {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    justify-content: space-between;
+  }
+}
