@@ -1,6 +1,6 @@
 const slug = "top-10-custom-keychain-manufacturers";
 const directory = "/assets/images/keychain-manufacturers";
-const banner = `${directory}/custom-metal-keychains-banner`;
+const banner = `${directory}/custom-metal-keychains-unique-pin`;
 const detail = `${directory}/custom-metal-keychains-detail.webp`;
 const coverTitle = "Custom Metal Keychains | Unique Pin";
 const imageSizes = "(max-width: 980px) 100vw, (max-width: 1406px) calc(100vw - 300px), 1080px";
@@ -43,7 +43,7 @@ export const topCustomKeychainManufacturers = {
   datePublished: "2026-12-14",
   schemaType: "BlogPosting",
   image: detail,
-  imageAlt: "Custom metal souvenir and emblem keychains on the Unique Pin keychain banner.",
+  imageAlt: "Custom metal souvenir and emblem keychains from Unique Pin’s metal keychain collection.",
   hideFooterInquiry: true,
   faq: questions.map(({ question, answer }) => ({ question, answer: answer.replace(/<[^>]*>/g, "") })),
 };
@@ -294,11 +294,11 @@ export const keychainManufacturersArticleHtml = `<article id="${slug}" class="se
       <header class="blog-article-header">
         <a class="blog-back-link" href="/blog">Back to Blog</a>
         <h1>${article.headline}</h1>
-        <figure class="blog-article-image blog-article-hero-image">
+        <figure class="blog-article-image blog-article-hero-image" style="--kc-wide: url('${banner}.webp'); --kc-medium: url('${banner}-1137.webp')">
           <picture>
-            <source media="(max-width: 640px)" srcset="${detail}" width="880" height="495">
-            <source media="(max-width: 1140px)" srcset="${banner}-1137.webp" width="1137" height="359">
-            <img src="${banner}.webp" width="1841" height="499" alt="${article.imageAlt}" title="${coverTitle}" loading="eager" fetchpriority="high" decoding="async">
+            <source media="(min-width: 1141px)" srcset="${banner}.webp" width="1841" height="499">
+            <source media="(min-width: 641px)" srcset="${banner}-1137.webp" width="1137" height="359">
+            <img src="${detail}" width="880" height="495" alt="${article.imageAlt}" title="${coverTitle}" loading="eager" fetchpriority="high">
           </picture>
         </figure>
         <p>Suppose you’re comparing custom keychain manufacturers for a museum opening a new wing. The gift shop wants a miniature of the building to sell for $15. The membership team needs 500 logo keychains for opening night.</p>

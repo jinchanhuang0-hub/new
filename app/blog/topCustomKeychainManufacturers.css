@@ -26,6 +26,8 @@
 
 .keychain-sourcing .blog-article-header > .blog-article-hero-image {
   --kc-banner-ratio: 1841 / 499;
+  aspect-ratio: var(--kc-banner-ratio);
+  background: var(--kc-wide) center / 100% 100% no-repeat;
   margin: 24px calc(-1 * var(--article-pad));
   max-width: none;
 }
@@ -167,12 +169,14 @@
 @media (max-width: 1140px) {
   .keychain-sourcing .blog-article-header > .blog-article-hero-image {
     --kc-banner-ratio: 1137 / 359;
+    background-image: var(--kc-medium);
   }
 }
 
 @media (max-width: 640px) {
   .keychain-sourcing .blog-article-header > .blog-article-hero-image {
     --kc-banner-ratio: 16 / 9;
+    background-image: none;
   }
 }
 
