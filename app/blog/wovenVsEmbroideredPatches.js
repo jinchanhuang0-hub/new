@@ -90,6 +90,7 @@ export const wovenVsEmbroideredPatchesArticleHtml = String.raw`
       <p>Suppose the brand allows a simpler tagline font or a two-line layout. The first step is to assess those changes while preserving the name and emblem. This may create more usable space for the lettering without deleting words. Embroidery remains an option if the revised design meets the readability and appearance requirements.</p>
       <p>If the tagline’s font and single-line layout must also remain unchanged, compare whether embroidery or woven construction can reproduce that artwork adequately. Woven may offer more scope for fine detail, provided the buyer accepts the flatter finish.</p>
       <p>The decision still depends on readability at the specified dimensions. If neither option works, the brand needs to reconsider placement, size, or artwork restrictions. These dimensions describe this hypothetical brief; they are not a minimum size or a claim about a tested sample.</p>
+      <p>When <a href="/blog/how-to-choose-a-patch-manufacturer">choosing a custom patch manufacturer</a>, ask each supplier to mark which letters might merge at the proposed 65 mm width.</p>
 
       <h2 id="frequently-asked-questions-about-woven-and-embroidered-patches">Frequently Asked Questions About Woven and Embroidered Patches</h2>
       <div class="blog-faq">

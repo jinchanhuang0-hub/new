@@ -79,6 +79,7 @@ export const embroideredPatchesPilotOrderArticleHtml = String.raw`
 <li>Packaging and shipping, plus any import charges included in the quote or payable separately.</li>
 </ul>
 <p>Also ask which charges may recur on a reorder. Reusing an approved design may reduce preparation work, but changes to dimensions, construction, or artwork can require further review.</p>
+<p>See how to <a href="/blog/how-to-choose-a-patch-manufacturer">compare patch manufacturers on total cost</a> when one supplier charges a digitizing fee only on the first order.</p>
 <p>Smaller batches often have a higher cost per patch because preparation and shipping costs are spread across fewer pieces. Compare the total amount you must commit, alongside unit price, before increasing the order solely to reach a cheaper price tier.</p>
 <p>Plan the schedule around the date the patches must arrive. Allow separately for proof review, sampling, your garment tests, revisions, production, and shipping. Confirm the current schedule when the specifications are settled.</p>
 <h2 id="approve-the-final-sample-before-scaling-up">Approve the Final Sample Before Scaling Up</h2>

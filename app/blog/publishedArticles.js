@@ -1,3 +1,4 @@
+import { patchManufacturerGuide } from "./patchManufacturerGuide";
 import { magneticBottleOpenerGuide } from "./magneticBottleOpenerGuide";
 import { motorcycleKeyTagLength } from "./motorcycleKeyTagLength";
 import { pickleballMedalGuide } from "./pickleballMedalGuide";
@@ -6,6 +7,7 @@ import { blogArticles as catalog } from "./articles";
 import { policeShoulderPatchCoins } from "./policeShoulderPatchCoins";
 
 export const blogArticles = {
+  "how-to-choose-a-patch-manufacturer": patchManufacturerGuide,
   "magnetic-bottle-opener-fridge-storage-mounted-use": magneticBottleOpenerGuide,
   "motorcycle-key-tag-length": motorcycleKeyTagLength,
   "pickleball-medal-insert-vs-full-design": pickleballMedalGuide,

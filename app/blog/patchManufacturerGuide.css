@@ -1,0 +1,220 @@
+.patch-guide .blog-article-with-toc {
+  min-width: 0;
+}
+
+.patch-guide .blog-article p {
+  max-width: none;
+  text-align: left;
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+.patch-guide .blog-article-header {
+  padding-inline: var(--article-pad);
+  border-inline: 0;
+}
+
+.patch-guide .blog-article-image {
+  width: auto;
+  max-width: none;
+  margin: 24px 0;
+}
+
+.patch-guide .blog-article-header > .blog-article-hero-image {
+  margin-inline: calc(-1 * var(--article-pad));
+}
+
+#how-to-choose-a-patch-manufacturer .blog-article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.patch-guide .blog-article-image figcaption {
+  padding: 12px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #425673;
+  background: #f3f7fc;
+}
+
+.patch-guide .blog-quick-answer h2 {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-size: 22px;
+}
+
+.patch-guide .blog-quick-answer h2::before {
+  display: none;
+}
+
+.patch-guide .blog-article-main blockquote {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--yellow);
+  background: #f3f7fc;
+}
+
+.patch-guide .blog-article-main blockquote p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.patch-guide .blog-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.patch-guide .blog-table :is(th, td) {
+  padding: 14px 16px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+
+.patch-guide .blog-table tbody th {
+  background: transparent;
+  font-weight: 600;
+}
+
+.patch-guide .blog-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.patch-guide .patch-approval th:first-child {
+  width: 31%;
+}
+
+.patch-guide .patch-costs th:first-child {
+  width: 42%;
+}
+
+.patch-guide :is(.patch-costs, .patch-reorders) :is(td, th:not(:first-child)) {
+  text-align: right;
+}
+
+.patch-guide .patch-costs tbody tr:nth-last-child(-n + 2) {
+  background: #eef5fc;
+  color: var(--navy);
+}
+
+.patch-guide .patch-field {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .patch-guide {
+    --patch-gutter: clamp(16px, 3vw, 24px);
+  }
+
+  .patch-guide .blog-article-shell,
+  .patch-guide .blog-article-shell > .blog-article-with-toc {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .patch-guide .blog-article-main,
+  .patch-guide .blog-article-image figcaption {
+    padding-inline: var(--patch-gutter);
+  }
+
+  .patch-guide .blog-article-main > .blog-article-image {
+    margin-inline: calc(-1 * var(--patch-gutter));
+  }
+
+  .patch-guide .blog-mobile-toc {
+    margin-inline: var(--patch-gutter);
+  }
+
+  .patch-guide .blog-mobile-toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  .patch-guide .blog-inquiry-cta {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 16px;
+  }
+
+  .patch-guide .blog-cta-actions a {
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .patch-guide .blog-table :is(th, td) {
+    font-size: clamp(14px, 3.8vw, 16px);
+    padding: 10px clamp(5px, 1.6vw, 10px);
+  }
+
+  .patch-guide .patch-approval th:first-child {
+    width: 35%;
+  }
+
+  .patch-guide .patch-reorders th:first-child {
+    width: 20%;
+  }
+
+  .patch-guide .patch-examples thead,
+  .patch-guide .patch-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .patch-guide .blog-table-wrap:has(.patch-examples) {
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .patch-guide .patch-examples,
+  .patch-guide .patch-examples :is(tbody, tr, tbody th, td) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .patch-guide .patch-examples tbody tr {
+    margin-bottom: 14px;
+    border: 1px solid #d1deed;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .patch-guide .patch-examples :is(tbody th, td) {
+    padding: 10px 14px;
+    border: 0;
+    font-size: 16px;
+  }
+
+  .patch-guide .patch-examples tbody th {
+    background: #edf4fc;
+    font-weight: 700;
+  }
+
+  .patch-guide .patch-field {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #425673;
+  }
+}

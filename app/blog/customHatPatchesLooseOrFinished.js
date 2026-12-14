@@ -134,6 +134,7 @@ export const customHatPatchesLooseOrFinishedArticleHtml = String.raw`
           <h3 id="installation-problems">How Will Installation Problems Be Handled?</h3>
           <p>If patches lift, hats pucker, or placement is incorrect, retain affected items and ask the supplier and decorator to review them together. Share the agreed patch specifications, hat details, and installation conditions so they can assess the cause and propose corrective action.</p>
           <p>Agree in advance how rework, replacement materials, and extra shipping will be authorized. <strong>Use the findings and agreed terms to decide how corrective work and related costs will be handled.</strong> The purchasing lead should record the agreed corrective action so each party knows what to do next.</p>
+          <p>Before ordering, check <a href="/blog/how-to-choose-a-patch-manufacturer">how the patch manufacturer handles claims</a> if the backing differs from the approved sample.</p>
 
           <h2 id="finished-hat-deadline">Which Option Can Meet Your Finished-Hat Deadline?</h2>
           <h3 id="patch-production-schedule">Loose Patch Production Is Only Part of the Schedule</h3>
