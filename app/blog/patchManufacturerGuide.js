@@ -62,7 +62,7 @@ const figure = (key) => {
   const hero = key === "cover";
   const captionId = `patch-${key}-caption`;
   return `<figure class="blog-article-image${hero ? " blog-article-hero-image" : ""}">
-    <img src="${imageDirectory}/${image.file}" width="${image.width}" height="${image.height}" alt="${image.alt}" title="${image.title}" aria-describedby="${captionId}" loading="${hero ? "eager" : "lazy"}" decoding="async">
+    <img src="${imageDirectory}/${image.file}" width="${image.width}" height="${image.height}" style="aspect-ratio: ${image.width} / ${image.height}" alt="${image.alt}" title="${image.title}" aria-describedby="${captionId}" loading="${hero ? "eager" : "lazy"}" decoding="async">
     <figcaption id="${captionId}">${image.description}</figcaption>
   </figure>`;
 };
