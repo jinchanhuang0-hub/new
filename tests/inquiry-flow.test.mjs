@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import nodemailer from "nodemailer";
 import { POST } from "../app/api/inquiry/route.js";
+import { LIMITED_ADS } from "../app/lib/analyticsGate.mjs";
 import { updateCoinInquirySource } from "../app/lib/coinInquirySource.mjs";
 import { reportInquirySuccess, submitInquiryForm } from "../app/lib/inquiryClient.mjs";
 
@@ -21,7 +22,12 @@ async function run({
   Object.assign(process.env, env);
   const events = [], calls = [], messages = [], navigations = [], requests = [];
   const storage = new Map();
-  globalThis.document = { title: "Request a quote", referrer: "" };
+  const scripts = [];
+  globalThis.document = {
+    title: "Request a quote", referrer: "",
+    createElement() { return {}; },
+    head: { appendChild(node) { scripts.push(node); } },
+  };
   globalThis.window = {
     document,
     location: {
@@ -74,10 +80,11 @@ async function run({
   if (body.success) {
     reportInquirySuccess({ inquiryId: body.inquiry_id, form, pathname: submitAt, navigate() {} });
     events.find(e => e.event === "uccrafts_inquiry_success")?.eventCallback();
-    calls[0]?.[2].event_callback();
+    scripts[0]?.onload?.();
+    calls.find(c => c[0] === "event" && c[1] === "conversion")?.[2].event_callback();
   }
   assert.doesNotMatch(JSON.stringify({ events, calls }), /Example Buyer|buyer@|private-click|private-query/);
-  return { events, calls, messages, navigations, status, body, storage };
+  return { events, calls, messages, navigations, status, body, storage, scripts };
 }
 
 test("a single accepted inquiry ties the email and Ads to the same API ID, never to a raw click ID", async () => {
@@ -139,6 +146,26 @@ test("rejection and SMTP failure never create a success event, retry receipt or 
     assert.deepEqual(events.map(e => e.event), ["uccrafts_inquiry_submit_attempt", "uccrafts_inquiry_submit_error"]);
     assert.equal(calls.length + messages.length + navigations.length, 0);
     assert.equal(storage.has("uccrafts_pending_inquiry_ads"), false);
+  }
+});
+
+test("limited ad consent sends a single ID-free count only after mail acceptance", async () => {
+  for (const analytics of ["granted", "denied"]) {
+    for (const failure of [{}, { invalid: true }, { smtpFailure: true }]) {
+      const result = await run({ analytics, ads: LIMITED_ADS, ...failure });
+      const accepted = !failure.invalid && !failure.smtpFailure;
+      assert.equal(result.messages.length, Number(accepted));
+      assert.equal(result.navigations.length, Number(accepted));
+      assert.equal(result.storage.size, 0);
+      assert.equal(result.scripts.length, Number(accepted));
+      assert.doesNotMatch(JSON.stringify(result.messages), /private-click|908070|X-Uccrafts-gclid/);
+      const signals = result.calls.filter(c => c[1] === "conversion");
+      assert.equal(signals.length, Number(accepted));
+      assert.doesNotMatch(JSON.stringify(result.calls), /transaction_id|private-click|gclid|908070/);
+      if (accepted) assert.ok(!JSON.stringify(result.calls).includes(result.body.inquiry_id));
+      assert.equal(result.events.filter(e => e.event === "uccrafts_inquiry_success").length,
+        Number(accepted && analytics === "granted"));
+    }
   }
 });
 

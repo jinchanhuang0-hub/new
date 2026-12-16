@@ -4,61 +4,29 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { updateCoinInquirySource } from "../lib/coinInquirySource.mjs";
 import { clearPendingInquiryAds, retryPendingInquiryAds } from "../lib/inquiryClient.mjs";
-import { isProductionAnalyticsEnvironment, hasAdvertisingConsent, hasAnalyticsConsent } from "../lib/analyticsGate.mjs";
+import {
+  ADS_CONSENT_KEY, CONSENT_KEY, LIMITED_ADS,
+  isProductionAnalyticsEnvironment, hasAdvertisingConsent, hasAnalyticsConsent,
+} from "../lib/analyticsGate.mjs";
+import { ADS_ID, syncGoogleConsent } from "../lib/googleConsent.mjs";
 
-const CONSENT_KEY = "uccrafts_analytics_consent";
-const ADS_CONSENT_KEY = "uccrafts_ads_consent";
 const CONSENT_EVENT = "uccrafts:analytics-consent-changed";
 const GTM_IDS = ["GTM-PVLJT85N"];
-
-const consentValues = {
-  granted: {
-    ad_storage: "denied",
-    analytics_storage: "granted",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  },
-  denied: {
-    ad_storage: "denied",
-    analytics_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  },
-};
-
-const ensureDataLayer = () => {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag() {
-    window.dataLayer.push(arguments);
-  };
-};
 
 const loadGoogleTagManager = () => {
   if (!isProductionAnalyticsEnvironment() || !hasAnalyticsConsent()) return;
 
-  ensureDataLayer();
+  syncGoogleConsent();
   const states = window.__uccraftsGtmState || {};
-  if (!window.__uccraftsGtmState) {
-    window.gtag("consent", "default", {
-      ...consentValues.denied,
-      wait_for_update: 500,
-    });
-    window.gtag("js", new Date());
-  }
-  window.gtag("consent", "update", {
-    ...consentValues.granted,
-    ad_storage: hasAdvertisingConsent() ? "granted" : "denied",
-    ad_user_data: hasAdvertisingConsent() ? "granted" : "denied",
-  });
   if (hasAdvertisingConsent() && !window.__uccraftsAdsConfigured) {
     const adsScript = document.createElement("script");
     adsScript.async = true;
-    adsScript.src = "https://www.googletagmanager.com/gtag/js?id=AW-18191902935";
+    adsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + ADS_ID;
     adsScript.dataset.uccraftsAdsTag = "true";
     // Register the destination before loading. A pending receipt is only
     // consumed on a matching confirmation page after the script loads.
     if (!window.__uccraftsAdsCommandQueued) {
-      window.gtag("config", "AW-18191902935");
+      window.gtag("config", ADS_ID);
       window.__uccraftsAdsCommandQueued = true;
     }
     window.__uccraftsAdsConfigured = true;
@@ -141,10 +109,21 @@ function CookieNotice({ pathname }) {
 
 export default function AnalyticsConsent() {
   const [isOpen, setIsOpen] = useState(false);
+  const [moreChoices, setMoreChoices] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     const syncEntry = (event) => {
+      // An inactive tab can miss a withdrawal while in the back/forward cache.
+      if (event?.persisted) {
+        try {
+          if (window.localStorage.getItem(ADS_CONSENT_KEY) !== window.__uccraftsAdsChoice ||
+              window.localStorage.getItem(CONSENT_KEY) !== window.__uccraftsAnalyticsChoice) {
+            window.location.reload();
+            return;
+          }
+        } catch { /* The in-page choice remains available without storage. */ }
+      }
       if (!hasAnalyticsConsent() || !hasAdvertisingConsent()) clearPendingInquiryAds();
       updateCoinInquirySource(event);
     };
@@ -196,6 +175,7 @@ export default function AnalyticsConsent() {
       if (event.key === null || event.key === ADS_CONSENT_KEY) window.__uccraftsAdsChoice = event.newValue;
       if (event.key === null || event.key === CONSENT_KEY) window.__uccraftsAnalyticsChoice = event.newValue;
       if (!hasAnalyticsConsent() || !hasAdvertisingConsent()) {
+        if (window.gtag) syncGoogleConsent();
         clearPendingInquiryAds();
         updateCoinInquirySource();
         removeAnalyticsCookies(hasAnalyticsConsent());
@@ -217,7 +197,8 @@ export default function AnalyticsConsent() {
   }, []);
 
   const saveChoice = (nextChoice, adsChoice = "denied") => {
-    const withdrawing = window.__uccraftsAdsChoice === "granted" && adsChoice !== "granted";
+    const revokeAds = hasAdvertisingConsent() && adsChoice !== "granted";
+    const revokeAnalytics = hasAnalyticsConsent() && nextChoice !== "granted";
     window.__uccraftsAdsChoice = adsChoice;
     try { window.localStorage.setItem(ADS_CONSENT_KEY, adsChoice); } catch {}
     window.__uccraftsAnalyticsChoice = nextChoice;
@@ -228,13 +209,15 @@ export default function AnalyticsConsent() {
     if (nextChoice === "granted") {
       loadGoogleTagManager();
     } else {
-      if (window.gtag) window.gtag("consent", "update", consentValues.denied);
+      if (window.gtag) syncGoogleConsent();
       removeAnalyticsCookies();
     }
 
     window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: { choice: nextChoice } }));
     setIsOpen(false);
-    if (withdrawing) { removeAnalyticsCookies(true); window.location.reload(); }
+    setMoreChoices(false);
+    if (revokeAds && !revokeAnalytics) removeAnalyticsCookies(true);
+    if (revokeAds || revokeAnalytics) window.location.reload();
   };
 
   return (
@@ -243,19 +226,47 @@ export default function AnalyticsConsent() {
       {isOpen && (
         <div className="privacy-consent" role="dialog" aria-labelledby="privacy-consent-title">
           <div className="privacy-consent-copy">
-            <strong id="privacy-consent-title">We use cookies</strong>
-            <CookieNotice pathname={pathname} />
+            <strong>
+              <span id="privacy-consent-title">{moreChoices ? "Count quotes without ad cookies" : "We use cookies"}</span>
+              {!moreChoices && (
+                <button type="button" className="privacy-consent-more" onClick={() => setMoreChoices(true)}>
+                  More choices
+                </button>
+              )}
+            </strong>
+            {moreChoices ? (
+              <p>
+                Google Ads can receive a signal when you send a quote request, including IP and browser information.
+                We omit your inquiry ID and contact details. Analytics is optional. <a href="/privacy-policy">Privacy Policy</a>
+              </p>
+            ) : <CookieNotice pathname={pathname} />}
           </div>
           <div className="privacy-consent-actions">
-            <button className="privacy-consent-reject" type="button" onClick={() => saveChoice("denied")}>
-              Reject optional
-            </button>
-            <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("granted")}>
-              Analytics only
-            </button>
-            <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("granted", "granted")}>
-              Accept Analytics &amp; Ads
-            </button>
+            {moreChoices ? (
+              <>
+                <button className="privacy-consent-reject" type="button" onClick={() => setMoreChoices(false)}>
+                  Back
+                </button>
+                <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("denied", LIMITED_ADS)}>
+                  Count only
+                </button>
+                <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("granted", LIMITED_ADS)}>
+                  Count + Analytics
+                </button>
+              </>
+            ) : (
+              <>
+                <button className="privacy-consent-reject" type="button" onClick={() => saveChoice("denied")}>
+                  Reject optional
+                </button>
+                <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("granted")}>
+                  Analytics only
+                </button>
+                <button className="privacy-consent-accept" type="button" onClick={() => saveChoice("granted", "granted")}>
+                  Accept Analytics &amp; Ads
+                </button>
+              </>
+            )}
           </div>
           <button
             className="privacy-consent-dismiss"

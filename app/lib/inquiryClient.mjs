@@ -1,4 +1,5 @@
-import { canSendProductionAnalytics, hasAdvertisingConsent } from "./analyticsGate.mjs";
+import { canCountWithoutAdCookies, canSendProductionAnalytics, hasAdvertisingConsent } from "./analyticsGate.mjs";
+import { ADS_DESTINATION, sendLimitedQuote } from "./googleConsent.mjs";
 import { appendCoinInquirySource } from "./coinInquirySource.mjs";
 import {
   inquiryPageType, inquiryFormId, inquiryHttpErrorCode,
@@ -7,7 +8,6 @@ import {
 
 const pendingForms = new WeakSet();
 const reportedInquiryIds = new Set();
-const adsDestination = "AW-18191902935/UsHfCMCF0bcdENfRyeJD";
 const pendingAdsKey = "uccrafts_pending_inquiry_ads";
 const receiptLifetime = 120_000;
 const serverId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -52,43 +52,52 @@ export function retryPendingInquiryAds() {
     const from = new URL(document.referrer);
     if (from.origin !== window.location.origin || inquiryPageType(cleanPath(from.pathname)) !== type) return;
     if (path !== (type.endsWith("_lp") ? campaignThankYou : thankYou)) return;
-    window.gtag("event", "conversion", { send_to: adsDestination, transaction_id: id });
+    window.gtag("event", "conversion", { send_to: ADS_DESTINATION, transaction_id: id });
   } catch { /* Invalid receipts, hidden referrers or blocked tags end this attempt. */ }
 }
 
 export const reportInquirySuccess = ({ inquiryId, form, pathname, navigate = () => window.location.assign("/thank-you") }) => {
-  if (!canSendProductionAnalytics() || typeof inquiryId !== "string" ||
+  if (typeof inquiryId !== "string" ||
       !/^[a-zA-Z0-9_-]{1,64}$/.test(inquiryId) || reportedInquiryIds.has(inquiryId)) {
     navigate();
     return;
   }
+  // A later change of permission must not upgrade a previous submission.
   reportedInquiryIds.add(inquiryId);
-  clearPendingInquiryAds();
+  const analyticsAllowed = canSendProductionAnalytics();
+  const limited = canCountWithoutAdCookies() && serverId.test(inquiryId);
+  if (!analyticsAllowed && !limited) { navigate(); return; }
+  if (analyticsAllowed) clearPendingInquiryAds();
   // The website owns Ads conversion reporting. Do not enable a second GTM
   // conversion tag for this same success event and destination.
-  const adsAllowed = hasAdvertisingConsent();
+  const adsAllowed = analyticsAllowed && hasAdvertisingConsent();
   const sendAds = adsAllowed && typeof window.gtag === "function";
   let adsProcessed = false;
   let navigated = false;
+  let cancelLimited;
   const go = () => {
     if (navigated) return;
     navigated = true;
+    cancelLimited?.();
     if (adsAllowed && !adsProcessed) rememberUnconfirmedAds(inquiryId, pathname);
     navigate();
   };
 
-  let analyticsDone = false;
-  let adsDone = !sendAds;
+  let analyticsDone = !analyticsAllowed;
+  let adsDone = !sendAds && !limited;
   const finish = () => {
     if (analyticsDone && adsDone) { window.clearTimeout(fallback); go(); }
   };
 
   // GTM may never run (blocked, slow, or missing). Navigation is independent of its callback.
-  const fallback = window.setTimeout(go, sendAds ? 2000 : 800);
-  if (sendAds) {
+  const fallback = window.setTimeout(go, sendAds || limited ? 2000 : 800);
+  if (limited) {
+    const complete = () => { adsDone = true; finish(); };
+    try { cancelLimited = sendLimitedQuote(complete); } catch { complete(); }
+  } else if (sendAds) {
     try {
       window.gtag("event", "conversion", {
-        send_to: adsDestination,
+        send_to: ADS_DESTINATION,
         transaction_id: inquiryId,
         event_callback: () => { adsProcessed = true; adsDone = true; finish(); },
         // Let navigation win over an automatic tag timeout. A callback signals
@@ -97,6 +106,7 @@ export const reportInquirySuccess = ({ inquiryId, form, pathname, navigate = () 
       });
     } catch { adsDone = true; }
   }
+  if (!analyticsAllowed) return;
   try {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({

@@ -4,7 +4,7 @@ import { legalHeaderHtml } from "../components/legalPageHtml";
 
 export const metadata = {
   title: "Cookie Policy | Unique Pin",
-  description: "Learn how uccrafts.com uses Google Analytics cookies and embedded third-party services.",
+  description: "Learn about optional Google Analytics and ad measurement, browser storage and embedded services on uccrafts.com.",
   alternates: {
     canonical: "/cookie-policy",
   },
@@ -17,8 +17,8 @@ const html = String.raw`
       <div class="container">
         <p class="legal-kicker">Legal</p>
         <h1>Cookie Policy</h1>
-        <p>Information about Analytics cookies and embedded third-party services on uccrafts.com.</p>
-        <p class="legal-updated">Effective date: November 17, 2026</p>
+        <p>Choose whether to allow analytics and advertising measurement on uccrafts.com.</p>
+        <p class="legal-updated">Effective date: December 16, 2026</p>
       </div>
     </section>
     <section class="legal-content">
@@ -38,7 +38,8 @@ const html = String.raw`
               <li><strong>Third-party map:</strong> Google Maps connects to Google only after you choose <strong>Load Google Map</strong> on the Contact page.</li>
               <li><strong>External links:</strong> WhatsApp and social-network services are not loaded as tracking tools by this website. Those providers may use cookies or similar technologies after you choose to visit their services.</li>
             </ul>
-            <p>With separate advertising-measurement consent, Google Ads (<code>AW-18191902935</code>) measures successful inquiries and their connection to ads. Google may use advertising cookies and online identifiers for this measurement. Personalized advertising remains disabled.</p>
+            <p>If you choose <strong>Accept Analytics &amp; Ads</strong>, Google Ads (<code>AW-18191902935</code>) may use advertising cookies, click identifiers and a random inquiry ID to attribute and deduplicate successful quote requests. Personalized advertising stays off.</p>
+            <p><strong>More choices</strong> lets you allow a limited Google Ads count without advertising cookies. Only after a successful inquiry, the site requests the Google Ads tag to send a measurement signal. Google receives technical information such as your IP address, browser information and request time. We request ad click ID redaction and omit your inquiry ID, form contents and attachments from this event. Google may estimate conversions from these signals. This option does not enable ad personalization.</p>
           </section>
           <section id="cookie-table">
             <h2>2. Cookie and Storage Details</h2>
@@ -48,8 +49,8 @@ const html = String.raw`
                 <tbody>
                   <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguishes website visitors for Analytics measurement.</td><td>Typically up to 2 years</td></tr>
                   <tr><td><code>_ga_4BPKLZFWYH</code></td><td>Google Analytics</td><td>Maintains session state for the website's GA4 property.</td><td>Typically up to 2 years</td></tr>
-                  <tr><td><code>uccrafts_analytics_consent</code> / <code>uccrafts_ads_consent</code></td><td>uccrafts.com</td><td>Local storage that remembers your separate optional-tracking choices.</td><td>Until changed or cleared</td></tr>
-                  <tr><td><code>_gcl_*</code></td><td>Google Ads</td><td>Advertising attribution after advertising-measurement consent.</td><td>Varies by cookie and Google settings</td></tr>
+                  <tr><td><code>uccrafts_analytics_consent</code> / <code>uccrafts_ads_consent</code></td><td>uccrafts.com</td><td>Local storage that remembers your analytics choice and whether you chose no Ads, limited counting or full ad measurement.</td><td>Until changed or cleared</td></tr>
+                  <tr><td><code>_gcl_*</code></td><td>Google Ads</td><td>Advertising attribution when you choose Accept Analytics &amp; Ads.</td><td>Varies by cookie and Google settings</td></tr>
                   <tr><td>Provider-controlled storage</td><td>Google Maps or an external service</td><td>May be used after you choose to load the map or after you leave this website for that provider.</td><td>Controlled by the relevant provider</td></tr>
                 </tbody>
               </table>
@@ -59,7 +60,8 @@ const html = String.raw`
           </section>
           <section id="cookie-control">
             <h2>3. Your Choices</h2>
-            <p>The privacy panel offers <strong>Reject optional</strong>, <strong>Analytics only</strong>, and <strong>Accept Analytics &amp; Ads</strong>. Advertising permission is not inferred from a previous Analytics choice. Use <strong>Cookie settings</strong> to change or withdraw your choices at any time. Rejecting optional tracking does not prevent product browsing or inquiries.</p>
+            <p><strong>Reject optional</strong> and closing the panel turn off optional tracking. <strong>Analytics only</strong> allows Google Analytics without the website’s Ads conversion event. <strong>Accept Analytics &amp; Ads</strong> enables both analytics and full ad measurement.</p>
+            <p>Under <strong>More choices</strong>, select <strong>Count only</strong> for limited quote measurement without Google Analytics, or <strong>Count + Analytics</strong> to also allow Analytics cookies. Neither option permits ad cookies. You can use <strong>Cookie settings</strong> to change or withdraw your choices. If you do nothing, optional tracking stays off on your first visit. All choices let you request a quote.</p>
             <p>You can also inspect, block or delete individual cookies through your browser settings. Google Maps remains unloaded until you expressly choose to open it on the Contact page.</p>
           </section>
           <section>

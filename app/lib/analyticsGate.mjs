@@ -6,23 +6,28 @@ export const isProductionAnalyticsEnvironment = (
 ) => deployment === "production"
   && ["uccrafts.com", "www.uccrafts.com"].includes(hostname.toLowerCase());
 
-export const hasAnalyticsConsent = () => {
-  if (typeof window === "undefined") return false;
-  if (window.__uccraftsAnalyticsChoice) return window.__uccraftsAnalyticsChoice === "granted";
-  try {
-    return window.localStorage.getItem("uccrafts_analytics_consent") === "granted";
-  } catch {
-    return false;
-  }
-};
+export const CONSENT_KEY = "uccrafts_analytics_consent";
+export const ADS_CONSENT_KEY = "uccrafts_ads_consent";
+// Only an explicit selection in the additional choices panel writes this value.
+export const LIMITED_ADS = "quote_count_v1";
 
+function choice(memoryKey, storageKey) {
+  if (typeof window === "undefined") return null;
+  if (window[memoryKey] != null) return window[memoryKey];
+  try { return window.localStorage.getItem(storageKey); }
+  catch { return null; }
+}
+
+const analyticsChoice = () => choice("__uccraftsAnalyticsChoice", CONSENT_KEY);
+const adsChoice = () => choice("__uccraftsAdsChoice", ADS_CONSENT_KEY);
+
+export const hasAnalyticsConsent = () => analyticsChoice() === "granted";
 export const canSendProductionAnalytics = () =>
   isProductionAnalyticsEnvironment() && hasAnalyticsConsent();
 
-// Advertising is a separate opt-in; legacy analytics choices do not grant it.
-export const hasAdvertisingConsent = () => {
-  if (typeof window === "undefined") return false;
-  if (window.__uccraftsAdsChoice) return window.__uccraftsAdsChoice === "granted";
-  try { return window.localStorage.getItem("uccrafts_ads_consent") === "granted"; }
-  catch { return false; }
-};
+// Advertising is a separate opt-in. Limited measurement never authorizes
+// click IDs, campaign storage, Ads cookies, transaction IDs or a retry.
+export const hasAdvertisingConsent = () => adsChoice() === "granted";
+export const canCountWithoutAdCookies = () =>
+  isProductionAnalyticsEnvironment() && adsChoice() === LIMITED_ADS &&
+  ["denied", "granted"].includes(analyticsChoice());
