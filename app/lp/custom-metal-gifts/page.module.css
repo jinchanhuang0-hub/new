@@ -148,6 +148,9 @@
 
 /* The coin and medal ads share this form. Other campaigns keep their own layout. */
 @media (max-width: 767px) {
+  .page[data-quote-tools] [data-campaign-quote] {
+    min-height: 44px;
+  }
   .page[data-quote-tools] .contactLayout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -182,18 +185,19 @@
     margin: 0 0 4px;
   }
   .page[data-quote-tools] ~ :global(.privacy-consent) :global(.privacy-consent-copy) p {
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.35;
   }
   .page[data-quote-tools] ~ :global(.privacy-consent) :global(.privacy-consent-actions) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1.3fr;
     gap: 6px;
   }
   .page[data-quote-tools] ~ :global(.privacy-consent) :global(.privacy-consent-actions) button {
     min-width: 0;
     min-height: 48px;
     padding: 6px 4px;
+    text-wrap: balance;
     border-radius: 6px;
     font-size: 12.5px;
     line-height: 1.25;
@@ -208,12 +212,12 @@
   }
   .page[data-quote-tools="floating"] ~ :global(.privacy-consent),
   .page[data-quote-tools="floating"] ~ :global(.whatsapp-float) {
-    --quote-banner-height: min(42vh, 250px);
+    --quote-banner-height: min(42vh, 218px);
   }
   @supports (height: 1dvh) {
     .page[data-quote-tools="floating"] ~ :global(.privacy-consent),
     .page[data-quote-tools="floating"] ~ :global(.whatsapp-float) {
-      --quote-banner-height: min(42dvh, 250px + env(safe-area-inset-bottom));
+      --quote-banner-height: min(42dvh, 218px + env(safe-area-inset-bottom));
     }
   }
   .page[data-quote-tools="floating"] ~ :global(.privacy-consent) {

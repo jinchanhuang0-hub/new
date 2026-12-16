@@ -105,6 +105,40 @@ const removeAnalyticsCookies = (adsOnly = false) => {
   });
 };
 
+// Keep the preference and tracking logic identical on every screen.
+function CookieNotice({ pathname }) {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    if (pathname !== "/custom-challenge-coins" && pathname !== "/custom-medals") {
+      setCompact(false);
+      return;
+    }
+    const phone = window.matchMedia("(max-width: 767px)");
+    const update = () => setCompact(phone.matches);
+    update();
+    phone.addEventListener("change", update);
+    return () => phone.removeEventListener("change", update);
+  }, [pathname]);
+
+  if (compact) {
+    return (
+      <p>
+        Google Analytics (including Signals) measures visits. If you also allow Ads, we can match inquiries to ads
+        and include click IDs in our team’s email. You can request a quote either way. <a href="/privacy-policy">Privacy Policy</a>
+      </p>
+    );
+  }
+  return (
+    <p>
+      We use necessary storage to keep this website working. Optional Google Analytics, including Google Signals,
+      helps us understand traffic. Optional Google Ads measurement connects successful inquiries to ads.
+      If you allow both, we can include campaign details and click identifiers in the inquiry email our team receives.
+      We do not send your inquiry text or artwork to Google Ads.
+      You can reject optional tracking without affecting inquiry forms. Read our <a href="/privacy-policy">Privacy Policy</a>.
+    </p>
+  );
+}
+
 export default function AnalyticsConsent() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
@@ -210,13 +244,7 @@ export default function AnalyticsConsent() {
         <div className="privacy-consent" role="dialog" aria-labelledby="privacy-consent-title">
           <div className="privacy-consent-copy">
             <strong id="privacy-consent-title">We use cookies</strong>
-            <p>
-              We use necessary storage to keep this website working. Optional Google Analytics, including Google Signals,
-              helps us understand traffic. Optional Google Ads measurement connects successful inquiries to ads.
-              If you allow both, we can include campaign details and click identifiers in the inquiry email our team receives.
-              We do not send your inquiry text or artwork to Google Ads.
-              You can reject optional tracking without affecting inquiry forms. Read our <a href="/privacy-policy">Privacy Policy</a>.
-            </p>
+            <CookieNotice pathname={pathname} />
           </div>
           <div className="privacy-consent-actions">
             <button className="privacy-consent-reject" type="button" onClick={() => saveChoice("denied")}>
