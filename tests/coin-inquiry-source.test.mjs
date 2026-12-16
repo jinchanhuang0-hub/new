@@ -34,7 +34,8 @@ test("capture on the coin landing only after opt-in, then retain across pages un
     win.location = { pathname: "/custom-challenge-coins", search: "?utm_medium=search" };
     assert.equal(submit().summary, "仅有来源参数");
     win.location = { pathname: "/other", search: "?utm_source=new" };
-    assert.equal(submit(), null);
+    assert.equal(submit().headers["X-Uccrafts-utm-source"], "new");
+    assert.equal(submit().headers["X-Uccrafts-gclid"], undefined);
   } finally { delete globalThis.window; }
 });
 

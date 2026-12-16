@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { updateCoinInquirySource } from "../lib/coinInquirySource.mjs";
-import { isProductionAnalyticsEnvironment, hasAdvertisingConsent } from "../lib/analyticsGate.mjs";
+import { clearPendingInquiryAds, retryPendingInquiryAds } from "../lib/inquiryClient.mjs";
+import { isProductionAnalyticsEnvironment, hasAdvertisingConsent, hasAnalyticsConsent } from "../lib/analyticsGate.mjs";
 
 const CONSENT_KEY = "uccrafts_analytics_consent";
 const ADS_CONSENT_KEY = "uccrafts_ads_consent";
@@ -33,7 +34,7 @@ const ensureDataLayer = () => {
 };
 
 const loadGoogleTagManager = () => {
-  if (!isProductionAnalyticsEnvironment()) return;
+  if (!isProductionAnalyticsEnvironment() || !hasAnalyticsConsent()) return;
 
   ensureDataLayer();
   const states = window.__uccraftsGtmState || {};
@@ -54,9 +55,19 @@ const loadGoogleTagManager = () => {
     adsScript.async = true;
     adsScript.src = "https://www.googletagmanager.com/gtag/js?id=AW-18191902935";
     adsScript.dataset.uccraftsAdsTag = "true";
-    document.head.appendChild(adsScript);
-    window.gtag("config", "AW-18191902935");
+    // Register the destination before loading. A pending receipt is only
+    // consumed on a matching confirmation page after the script loads.
+    if (!window.__uccraftsAdsCommandQueued) {
+      window.gtag("config", "AW-18191902935");
+      window.__uccraftsAdsCommandQueued = true;
+    }
     window.__uccraftsAdsConfigured = true;
+    adsScript.onload = retryPendingInquiryAds;
+    adsScript.onerror = () => {
+      adsScript.remove();
+      window.__uccraftsAdsConfigured = false;
+    };
+    document.head.appendChild(adsScript);
   }
   window.__uccraftsGtmState = states;
 
@@ -99,9 +110,17 @@ export default function AnalyticsConsent() {
   const pathname = usePathname();
 
   useEffect(() => {
-    updateCoinInquirySource();
-    window.addEventListener("pageshow", updateCoinInquirySource);
-    return () => window.removeEventListener("pageshow", updateCoinInquirySource);
+    const syncEntry = (event) => {
+      if (!hasAnalyticsConsent() || !hasAdvertisingConsent()) clearPendingInquiryAds();
+      updateCoinInquirySource(event);
+    };
+    syncEntry();
+    window.addEventListener("pageshow", syncEntry);
+    window.addEventListener("popstate", syncEntry);
+    return () => {
+      window.removeEventListener("pageshow", syncEntry);
+      window.removeEventListener("popstate", syncEntry);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -139,17 +158,26 @@ export default function AnalyticsConsent() {
 
     document.addEventListener("click", handleMapClick);
     const handleStorage = (event) => {
-      if (event.key !== CONSENT_KEY && event.key !== ADS_CONSENT_KEY) return;
-      if (event.key === ADS_CONSENT_KEY) { window.location.reload(); return; }
-      window.__uccraftsAnalyticsChoice = event.newValue;
-      if (event.newValue === "granted") loadGoogleTagManager();
-      else if (window.gtag) window.gtag("consent", "update", consentValues.denied);
-      if (event.newValue !== "granted") removeAnalyticsCookies();
-      setIsOpen(event.newValue !== "granted" && event.newValue !== "denied");
+      if (event.key !== CONSENT_KEY && event.key !== ADS_CONSENT_KEY && event.key !== null) return;
+      if (event.key === null || event.key === ADS_CONSENT_KEY) window.__uccraftsAdsChoice = event.newValue;
+      if (event.key === null || event.key === CONSENT_KEY) window.__uccraftsAnalyticsChoice = event.newValue;
+      if (!hasAnalyticsConsent() || !hasAdvertisingConsent()) {
+        clearPendingInquiryAds();
+        updateCoinInquirySource();
+        removeAnalyticsCookies(hasAnalyticsConsent());
+      }
+      // A newly granted permission must not implicitly revive an earlier receipt.
+      window.location.reload();
     };
+    const resumeTags = () => {
+      if (hasAnalyticsConsent() && ((!window.__uccraftsAdsConfigured && hasAdvertisingConsent())
+        || !window.__uccraftsGtmState?.[GTM_IDS[0]])) loadGoogleTagManager();
+    };
+    window.addEventListener("online", resumeTags);
     window.addEventListener("storage", handleStorage);
     return () => {
       document.removeEventListener("click", handleMapClick);
+      window.removeEventListener("online", resumeTags);
       window.removeEventListener("storage", handleStorage);
     };
   }, []);
@@ -161,6 +189,7 @@ export default function AnalyticsConsent() {
     window.__uccraftsAnalyticsChoice = nextChoice;
     try { window.localStorage.setItem(CONSENT_KEY, nextChoice); } catch { /* Consent lasts for this page only. */ }
 
+    if (nextChoice !== "granted" || adsChoice !== "granted") clearPendingInquiryAds();
     updateCoinInquirySource();
     if (nextChoice === "granted") {
       loadGoogleTagManager();
@@ -184,7 +213,8 @@ export default function AnalyticsConsent() {
             <p>
               We use necessary storage to keep this website working. Optional Google Analytics, including Google Signals,
               helps us understand traffic. Optional Google Ads measurement connects successful inquiries to ads.
-              Advertising measurement may use cookies and online identifiers; it does not send your inquiry text or artwork.
+              If you allow both, we can include campaign details and click identifiers in the inquiry email our team receives.
+              We do not send your inquiry text or artwork to Google Ads.
               You can reject optional tracking without affecting inquiry forms. Read our <a href="/privacy-policy">Privacy Policy</a>.
             </p>
           </div>

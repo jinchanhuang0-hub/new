@@ -7,23 +7,76 @@ import {
 
 const pendingForms = new WeakSet();
 const reportedInquiryIds = new Set();
+const adsDestination = "AW-18191902935/UsHfCMCF0bcdENfRyeJD";
+const pendingAdsKey = "uccrafts_pending_inquiry_ads";
+const receiptLifetime = 120_000;
+const serverId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const canReportAds = () => canSendProductionAnalytics() && hasAdvertisingConsent();
+const cleanPath = (path = "") => path.replace(/\/$/, "") || "/";
+const thankYou = "/thank-you";
+const campaignThankYou = "/lp/custom-metal-gifts/thank-you";
+
+export function clearPendingInquiryAds() {
+  try { window.sessionStorage.removeItem(pendingAdsKey); } catch { /* Storage is optional. */ }
+}
+
+// Written only after the API confirmed delivery and only when the Ads callback
+// was missing at navigation. Never persist form fields, URLs or click IDs here.
+function rememberUnconfirmedAds(id, pathname) {
+  if (!serverId.test(id) || !canReportAds()) return;
+  try {
+    const type = inquiryPageType(cleanPath(pathname));
+    window.sessionStorage.setItem(pendingAdsKey, JSON.stringify({ id, type, at: Date.now() }));
+  } catch { /* A storage failure must not block navigation. */ }
+}
+
+// Called by the Ads script's load handler. An ordinary visit, reload or copied
+// thank-you link is never a conversion. The original GA4 event is never replayed.
+export function retryPendingInquiryAds() {
+  if (!canReportAds()) {
+    clearPendingInquiryAds();
+    return;
+  }
+  const path = cleanPath(window.location.pathname);
+  if (path !== thankYou && path !== campaignThankYou) return;
+  if (!window.__uccraftsAdsConfigured || typeof window.gtag !== "function") return;
+  try {
+    const raw = window.sessionStorage.getItem(pendingAdsKey);
+    if (!raw) return;
+    // Consume before dispatch so repeated load handlers cannot re-send the receipt.
+    window.sessionStorage.removeItem(pendingAdsKey);
+    const { id, type, at } = JSON.parse(raw);
+    const age = Date.now() - at;
+    if (typeof id !== "string" || !serverId.test(id) || !Number.isSafeInteger(at)
+        || age < 0 || age > receiptLifetime || typeof type !== "string") return;
+    const from = new URL(document.referrer);
+    if (from.origin !== window.location.origin || inquiryPageType(cleanPath(from.pathname)) !== type) return;
+    if (path !== (type.endsWith("_lp") ? campaignThankYou : thankYou)) return;
+    window.gtag("event", "conversion", { send_to: adsDestination, transaction_id: id });
+  } catch { /* Invalid receipts, hidden referrers or blocked tags end this attempt. */ }
+}
 
 export const reportInquirySuccess = ({ inquiryId, form, pathname, navigate = () => window.location.assign("/thank-you") }) => {
+  if (!canSendProductionAnalytics() || typeof inquiryId !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,64}$/.test(inquiryId) || reportedInquiryIds.has(inquiryId)) {
+    navigate();
+    return;
+  }
+  reportedInquiryIds.add(inquiryId);
+  clearPendingInquiryAds();
+  // The website owns Ads conversion reporting. Do not enable a second GTM
+  // conversion tag for this same success event and destination.
+  const adsAllowed = hasAdvertisingConsent();
+  const sendAds = adsAllowed && typeof window.gtag === "function";
+  let adsProcessed = false;
   let navigated = false;
   const go = () => {
     if (navigated) return;
     navigated = true;
+    if (adsAllowed && !adsProcessed) rememberUnconfirmedAds(inquiryId, pathname);
     navigate();
   };
 
-  if (!canSendProductionAnalytics() || reportedInquiryIds.has(inquiryId)) {
-    go();
-    return;
-  }
-  reportedInquiryIds.add(inquiryId);
-  // The website owns Ads conversion reporting; do not enable a second GTM
-  // conversion tag for this same success event and destination.
-  const sendAds = hasAdvertisingConsent() && typeof window.gtag === "function";
   let analyticsDone = false;
   let adsDone = !sendAds;
   const finish = () => {
@@ -35,10 +88,12 @@ export const reportInquirySuccess = ({ inquiryId, form, pathname, navigate = () 
   if (sendAds) {
     try {
       window.gtag("event", "conversion", {
-        send_to: "AW-18191902935/UsHfCMCF0bcdENfRyeJD",
+        send_to: adsDestination,
         transaction_id: inquiryId,
-        event_callback: () => { adsDone = true; finish(); },
-        event_timeout: 1800,
+        event_callback: () => { adsProcessed = true; adsDone = true; finish(); },
+        // Let navigation win over an automatic tag timeout. A callback signals
+        // command processing, not confirmed attribution in the Ads account.
+        event_timeout: 3000,
       });
     } catch { adsDone = true; }
   }
@@ -55,8 +110,8 @@ export const reportInquirySuccess = ({ inquiryId, form, pathname, navigate = () 
       eventTimeout: 750,
     });
   } catch {
-    window.clearTimeout(fallback);
-    go();
+    analyticsDone = true;
+    finish();
   }
 };
 

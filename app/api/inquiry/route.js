@@ -135,6 +135,24 @@ const createTransporter = () => {
   });
 };
 
+// Keep the machine-readable values in headers. Make common ValueTrack codes
+// and the site's own campaign slugs legible in the sales inbox.
+const displayCodes = new Map([
+  ["匹配方式", new Map([["e", "完全匹配"], ["p", "词组匹配"], ["b", "广泛匹配"]])],
+  ["设备", new Map([["m", "手机"], ["t", "平板"], ["c", "电脑"]])],
+  ["投放网络", new Map([["g", "Google 搜索"], ["s", "搜索网络合作伙伴"], ["d", "展示广告网络"]])],
+  ["UTM 活动", new Map([
+    ["challenge_coins_1126", "11.26-欧洲-双面币"],
+    ["medals_1125", "11.25-奖牌-欧洲"],
+    ["metal_gifts_1117", "11.17--多国家-4品"],
+  ])],
+]);
+
+function readableSource([key, value]) {
+  const display = displayCodes.get(key)?.get(value);
+  return [key, display ? display + " (" + value + ")" : value];
+}
+
 export async function POST(request) {
   if (!hasSmtpConfig()) {
     return Response.json(
@@ -250,12 +268,32 @@ export async function POST(request) {
   }
 
   const inquiryId = randomUUID();
-  const source = coinSourceMailFields(formData, fields.pageUrl);
+  // Attribution is optional. Even unusable metadata must not prevent a quote.
+  let source;
+  try { source = coinSourceMailFields(formData, fields.pageUrl); } catch {}
+  const submitted = new Date();
   const subjectProduct = fields.product || "Custom Metal Crafts";
   const subject = `New inquiry from ${fields.name} - ${subjectProduct}`;
+  // The submission page identifies the form, never the marketing channel.
+  let formPage = "";
+  try {
+    const path = new URL(fields.pageUrl).pathname.replace(/\/$/, "") || "/";
+    formPage = new Map([
+      ["/custom-medals", "奖牌专页"],
+      ["/custom-challenge-coins", "双面币专页"],
+      ["/custom-belt-buckles", "皮带扣专页"],
+      ["/lp/custom-metal-gifts", "综合礼品专页"],
+      ["/contact", "联系页"],
+      ["/", "首页"],
+    ]).get(path) || (path.startsWith("/products/") ? "产品页" : path.startsWith("/blog/") ? "博客页" : "");
+  } catch { /* An older form may send a title instead. */ }
   const rows = [
     ["Inquiry ID", inquiryId],
-    ...(source ? [["Submitted (UTC)", new Date().toISOString()], ["询盘来源", source.summary]] : []),
+    ["Submitted (UTC)", submitted.toISOString()],
+    ["提交时间（北京时间）", submitted.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })],
+    ["提交入口", formPage],
+    ["询盘来源", source?.summary || "来源未确认"],
+    ...(source?.rows || []).map(readableSource),
     ["Name", fields.name],
     ["Email", fields.email],
     ["Country / Region", fields.country],

@@ -85,6 +85,19 @@ export function middleware(request) {
   const redirectUrl = new URL(destination, request.url);
   if (!clearSearch) {
     redirectUrl.search = url.search;
+  } else {
+    // Keep only campaign parameters through legacy first-party redirects.
+    // Do not pass legacy routing keys, arbitrary query data or form content.
+    for (const key of [
+      "gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign",
+      "utm_content", "utm_term", "utm_id", "campaignid", "adgroupid", "keyword",
+      "matchtype", "device", "network", "creative",
+    ]) {
+      const value = searchParams.get(key);
+      if (value && value.length <= 250 && !/[\x00-\x1f\x7f]/.test(value)) {
+        redirectUrl.searchParams.set(key, value);
+      }
+    }
   }
   return NextResponse.redirect(redirectUrl, 301);
 }

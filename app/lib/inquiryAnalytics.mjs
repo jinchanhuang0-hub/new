@@ -132,6 +132,38 @@ export const consultationContext = (element, doc = document) => {
   };
 };
 
+// Send only a channel and the UI location. Never send link text, a WhatsApp
+// message, a phone number, or an address. These are clicks, not leads.
+function contactChannel(element) {
+  if (element.matches(".whatsapp-float")) return "whatsapp";
+  if (!element.matches("a")) return "";
+  const href = element.getAttribute("href")?.trim() || "";
+  if (/^mailto:/i.test(href)) return "email";
+  if (/^tel:/i.test(href)) return "phone";
+  if (/^whatsapp:/i.test(href)) return "whatsapp";
+  try {
+    const url = new URL(href);
+    if (url.protocol === "https:" && /^(?:wa\.me|(?:api\.|web\.|www\.)?whatsapp\.com)$/.test(url.hostname)) return "whatsapp";
+  } catch { /* Relative or malformed link. */ }
+  return "";
+}
+
+function reportContactClick(element, channel) {
+  if (!canSendProductionAnalytics()) return;
+  const details = {
+    page_type: inquiryPageType(window.location.pathname),
+    placement: element.matches(".whatsapp-float") ? "floating"
+      : element.closest?.(".site-footer") ? "footer"
+      : element.closest?.(".site-header") ? "header" : "content",
+  };
+  // Preserve the existing campaign dataLayer signal. The live container
+  // has no contact-channel GA4 tags, so target only the GA4 stream here.
+  if (channel === "whatsapp") pushEvent("uccrafts_whatsapp_click", details);
+  try {
+    window.gtag?.("event", channel + "_click", { send_to: "G-4BPKLZFWYH", ...details });
+  } catch { /* Never interrupt contact navigation. */ }
+}
+
 export const installInquiryAnalytics = (doc = document) => {
   const click = (event) => {
     const element = event.target.closest?.("a, button, input[type='submit'], input[type='image']");
@@ -143,13 +175,14 @@ export const installInquiryAnalytics = (doc = document) => {
       });
       return;
     }
-    if (campaignPageType && element.matches(".whatsapp-float")) {
-      pushEvent("uccrafts_whatsapp_click", { page_type: campaignPageType, placement: "floating" });
-      return;
-    }
-    const form = element.form || element.closest("[data-inquiry-form]");
+    const form = element.form || element.closest?.("[data-inquiry-form]");
     if (form?.matches("[data-inquiry-form]") && element.matches("button:not([type]), button[type='submit'], input[type='submit'], input[type='image']")) {
       reportInquirySubmitClick(form);
+      return;
+    }
+    const channel = contactChannel(element);
+    if (channel) {
+      reportContactClick(element, channel);
       return;
     }
     const context = consultationContext(element, doc);

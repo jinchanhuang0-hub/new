@@ -17,7 +17,7 @@ const html = String.raw`
       <div class="container">
         <h1>Privacy Policy</h1>
         <p>How Zhongshan Unique Metal Gift Co., Ltd. (中山市优尼可工艺品有限公司) handles personal information submitted through uccrafts.com.</p>
-        <p class="legal-updated">Effective date: November 17, 2026</p>
+        <p class="legal-updated">Effective date: December 16, 2026</p>
       </div>
     </section>
     <section class="legal-content">
@@ -47,9 +47,9 @@ const html = String.raw`
             <h2>2. Information We Collect</h2>
             <p>When you request a quote or contact us, we may collect your name, business email, country or region, phone or WhatsApp number, product type, quantity, project details, artwork files, page URL and page title.</p>
             <p>When you access the website, hosting and security systems may necessarily process technical information such as your IP address, request time, requested page, browser or device information, referral data, and security or error logs. This technical processing is used to deliver, secure and troubleshoot the website.</p>
-            <p>With your permission, this website loads Google Tag Manager (<code>GTM-PVLJT85N</code>) and Google Analytics 4 using Google tag <code>G-4BPKLZFWYH</code>. Google Signals was enabled when this notice was reviewed on August 3, 2026. Before you accept Analytics, the website does not request the Google Tag Manager script. If accepted, these services may process page views, device and browser information, approximate location derived from IP address, referral information and online identifiers, and may read or set Analytics cookies.</p>
+            <p>With your permission, this website loads Google Tag Manager (<code>GTM-PVLJT85N</code>) and Google Analytics 4 using Google tag <code>G-4BPKLZFWYH</code>. Google Signals was enabled when this notice was reviewed on August 3, 2026. Before you accept Analytics, the website does not request the Google Tag Manager script. If accepted, these services may process page views, clicks on WhatsApp, email and telephone links, device and browser information, approximate location derived from IP address, referral information and online identifiers, and may read or set Analytics cookies.</p>
             <p>The Contact page displays a Google Maps placeholder. The map connects to Google only after you choose <strong>Load Google Map</strong>. Google may then receive your IP address, browser or device information and referral data. With separate advertising-measurement consent, we load Google Ads (<code>AW-18191902935</code>) to measure successful inquiries attributable to advertising. This may process online identifiers, ad-click information and a random inquiry identifier used to prevent duplicate counting. Inquiry text and artwork are not included in the conversion event. We do not enable personalized advertising through this consent choice.</p>
-            <p>With your analytics and advertising consent, our custom challenge coins landing page can keep Google advertising identifiers and campaign parameters in this browser tab. If you send an inquiry in the same tab, we include these details in our business inquiry record to understand how you reached us. Withdrawing consent clears the saved details from the tab.</p>
+            <p>If you allow both analytics and advertising measurement, we can remember the landing page, referral category, campaign details and Google click identifiers in this tab for up to 30 minutes. If you submit an inquiry during that time, we can include these details in the inquiry email our team receives. After a successful submission, this tab may briefly keep a random receipt number to retry an interrupted measurement request. Withdrawing permission clears these saved details. You can request a quote without accepting optional tracking.</p>
           </section>
           <section id="privacy-use">
             <h2>3. How and Why We Use Information</h2>
