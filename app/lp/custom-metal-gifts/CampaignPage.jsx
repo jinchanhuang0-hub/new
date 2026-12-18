@@ -61,7 +61,7 @@ export default function CampaignPage({ campaign, children }) {
   </div>;
   return <div className={styles.page} data-hide-mobile-map={campaign.hideMobileMap || undefined}>
   <main>
-    <section className={[heroStyles.hero, campaign.medalHero && heroStyles.medalHero, campaign.heroContrast && heroStyles.heroWithContrast].filter(Boolean).join(' ')}>
+    <section data-coin-hero={campaign.mobileHeroAvif ? '' : undefined} className={[heroStyles.hero, campaign.medalHero && heroStyles.medalHero, campaign.heroContrast && heroStyles.heroWithContrast].filter(Boolean).join(' ')}>
       <picture>
         {campaign.mobileHeroAvif && (
           <source media="(max-width: 600px)" type="image/avif" srcSet={campaign.mobileHeroAvif} />
