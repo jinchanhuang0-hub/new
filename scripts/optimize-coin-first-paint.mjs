@@ -26,5 +26,16 @@ if (!head.includes('<style') || !head.includes('media="print"')) {
 const preview = await sharp('public/assets/images/coin-campaign/hero-mobile.webp')
   .resize({ width: 150 }).webp({ quality: 45 }).toBuffer();
 const previewStyle = `<style>@media(max-width:600px){[data-coin-hero]{background-image:url(data:image/webp;base64,${preview.toString('base64')});background-size:cover;background-position:center}}</style>`;
-// Preserve the original body, including Next's hydration payload, byte for byte.
-await writeFile(documentPath, head + previewStyle + html.slice(html.indexOf('</head>')));
+// Keep a recognizable image visible even on an immediate tab or slide change.
+const sources = new Set(Array.from(
+  html.matchAll(/data-coin-preview="(\/assets\/images\/coin-campaign\/[\w-]+\.webp)"/g),
+  match => match[1],
+));
+const rules = await Promise.all(Array.from(sources, async src => {
+  const thumbnail = await sharp(path.join('public', src))
+    .resize({ width: 86, height: 100, fit: 'inside' }).webp({ quality: 40 }).toBuffer();
+  return `[data-coin-preview="${src}"]{background-image:url(data:image/webp;base64,${thumbnail.toString('base64')})}`;
+}));
+// Put below-fold previews after the content so their bytes never delay the hero.
+const mediaStyle = `<style>@media(max-width:767px){${rules.join('')}}</style>`;
+await writeFile(documentPath, head + previewStyle + html.slice(html.indexOf('</head>')).replace('</body>', mediaStyle + '</body>'));

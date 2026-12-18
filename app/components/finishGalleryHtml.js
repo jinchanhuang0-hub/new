@@ -2,11 +2,19 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[character]);
 
+function imageSource(item) {
+  if (item.thumbnail) return `src="${escapeHtml(item.thumbnail)}"`;
+  const variants = [256, 384, 640, 750].map(width =>
+    `/_next/image?url=${encodeURIComponent(item.image)}&amp;w=${width}&amp;q=90 ${width}w`);
+  variants.push(`${escapeHtml(item.image)} ${item.width}w`);
+  return `src="${escapeHtml(item.image)}" srcset="${variants.join(", ")}" sizes="(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1023px) calc((100vw - 64px) / 3), calc((65vw - 72px) / 7)"`;
+}
+
 const renderFabricationOptionGrid = ({ id, items, imageScale = "cropped", desktopColumns }) => `
       <ul class="finish-gallery-grid" id="${escapeHtml(id)}" data-image-scale="${escapeHtml(imageScale)}"${[5, 6].includes(desktopColumns) ? ` data-desktop-columns="${desktopColumns}"` : ""}>
         ${items.map(item => `<li class="finish-gallery-card" data-finish-id="${escapeHtml(item.id)}"${item.imageTopInset > 0 ? ` style="--image-top-inset: ${Number(item.imageTopInset) / Number(item.width) * 100}%"` : ""}>
           <figure>
-            <div class="finish-gallery-media"><img src="${escapeHtml(item.image)}" srcset="${[256, 384, 640, 750].map(width => `/_next/image?url=${encodeURIComponent(item.image)}&amp;w=${width}&amp;q=90 ${width}w`).join(", ")}, ${escapeHtml(item.image)} ${item.width}w" sizes="(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1023px) calc((100vw - 64px) / 3), calc((65vw - 72px) / 7)" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" alt="${escapeHtml(item.alt)}"></div>
+            <div class="finish-gallery-media"><img ${imageSource(item)} width="${item.width}" height="${item.height}" loading="lazy" decoding="async" alt="${escapeHtml(item.alt)}"></div>
             <figcaption>${escapeHtml(item.label)}</figcaption>
           </figure>
         </li>`).join("")}

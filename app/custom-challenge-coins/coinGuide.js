@@ -18,13 +18,23 @@ const diameters = [
   ['2.5', '63.5', 'A display coin with deep relief or a full scene'],
 ];
 
+const imageDirectory = '/assets/images/coin-campaign';
+function withThumbnail(item) {
+  return { ...item, thumbnail: `${imageDirectory}/option-${item.id}.webp` };
+}
+
+function guidePicture(file, alt, height) {
+  const mobile = `${imageDirectory}/${file}-640.webp`;
+  return `<picture data-coin-preview="${mobile}"><source media="(max-width:767px)" srcset="${mobile}"><img loading="lazy" decoding="async" width="1600" height="${height}" src="/assets/images/${file}.webp" alt="${alt}"></picture>`;
+}
+
 const reliefSection = {
   id: 'coin-relief',
   title: '2D & 3D Relief',
   description: 'Choose the relief for each side. You can pair a raised portrait on the front with a flat logo and dates on the back.',
   renderContent: () => `<div class="coin-relief-examples">${reliefs.map(([title, file, alt, description]) =>
     `<figure>
-      <img loading="lazy" decoding="async" width="1600" height="841" src="/assets/images/${file}.webp" alt="${alt}">
+      ${guidePicture(file, alt, 841)}
       <figcaption><strong>${title}</strong>${description}</figcaption>
     </figure>`).join('')}</div>`,
 };
@@ -35,7 +45,7 @@ const sizeSection = {
   description: 'Choose a diameter based on the more detailed side. Check the smallest lettering on a proof printed at actual size.',
   renderContent: () => `<div class="coin-size-guide">
     <figure>
-      <img loading="lazy" decoding="async" width="1600" height="900" src="/assets/images/blog-challenge-coin-size-guide-hero.webp" alt="Five round coins with the same crest, increasing from 1.5 to 2.5 inches in diameter">
+      ${guidePicture('blog-challenge-coin-size-guide-hero', 'Five round coins with the same crest, increasing from 1.5 to 2.5 inches in diameter', 900)}
       <figcaption>Relative sizes for comparison. On-screen measurements vary by device.</figcaption>
     </figure>
     <table aria-label="Suggested challenge coin diameters by design">
@@ -49,12 +59,14 @@ const sizeSection = {
 export function renderCoinGuide() {
   return renderFinishGallery({
     ...platingFinishes,
+    items: platingFinishes.items.map(withThumbnail),
     id: 'coin-fabrication-options',
     description: 'Compare finishes, edges, relief styles, sizes and packaging for your custom challenge coins.',
     subdescription: 'Choose a polished finish for shine or an antique finish to bring out recessed details.',
   }, [
     {
       ...coinEdges,
+      items: coinEdges.items.map(withThumbnail),
       description: 'A standard edge leaves more room for lettering. A rope or cross-cut border frames the design.',
     },
     reliefSection,
@@ -63,7 +75,7 @@ export function renderCoinGuide() {
       ...coinPackaging,
       id: 'coin-packaging',
       description: 'Choose a poly bag for bulk handouts, a capsule to protect the finish or a velvet box for a presentation.',
-      items: coinPackaging.items.map(item => ({ ...item, alt: item.alt.replace(/custom lapel pins/g, 'custom coins') })),
+      items: coinPackaging.items.map(item => ({ ...withThumbnail(item), alt: item.alt.replace(/custom lapel pins/g, 'custom coins') })),
     },
   ]);
 }

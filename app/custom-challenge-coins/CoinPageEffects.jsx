@@ -12,6 +12,21 @@ function setupCoinMobileSlides() {
   return () => cleanups.forEach(cleanup => cleanup?.());
 }
 
+function prepareGuideImages() {
+  const guide = document.getElementById('coin-fabrication-options');
+  if (!guide || !window.matchMedia('(max-width: 767px)').matches ||
+      !window.IntersectionObserver || navigator.connection?.saveData) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    for (const image of guide.querySelectorAll('picture[data-coin-preview] img')) {
+      image.loading = 'eager';
+    }
+  }, { rootMargin: '450px' });
+  observer.observe(guide);
+  return () => observer.disconnect();
+}
+
 function setupPager(track, label) {
   if (!track) return;
   const cards = Array.from(track.children);
@@ -39,6 +54,18 @@ function setupPager(track, label) {
   pager.append(prev, count, next);
 
   let index = 0;
+  let nearby = false;
+  function prepareSlides() {
+    if (!nearby || !mobile.matches) return;
+    for (const card of cards.slice(index, index + 2)) {
+      for (const image of card.querySelectorAll('img')) image.loading = 'eager';
+    }
+  }
+  const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    nearby = entries[0].isIntersecting;
+    prepareSlides();
+  }, { rootMargin: '450px' });
+  observer?.observe(track);
   let start = null;
   let swiped = false;
   function move(delta) {
@@ -58,6 +85,7 @@ function setupPager(track, label) {
   function show(i) {
     index = i;
     cards.forEach((card, n) => { card.hidden = n !== i; });
+    prepareSlides();
     prev.setAttribute('aria-disabled', String(i === 0));
     next.setAttribute('aria-disabled', String(i === cards.length - 1));
     count.textContent = label + ' ' + (i + 1) + ' of ' + cards.length;
@@ -120,6 +148,7 @@ function setupPager(track, label) {
   applyLayout();
   mobile.addEventListener('change', applyLayout);
   return () => {
+    observer?.disconnect();
     mobile.removeEventListener('change', applyLayout);
     if (pager.isConnected) detach();
   };
@@ -128,7 +157,7 @@ function setupPager(track, label) {
 // Keep this campaign's video directly accessible if the browser cannot play it inline.
 function setupVideoFallback() {
   const video = document.querySelector('video[data-coin-video]');
-  const source = video?.querySelector('source');
+  const source = video?.querySelector('source:not([media])');
   if (!source) return;
   const link = document.createElement('a');
   link.href = source.src;
@@ -137,10 +166,19 @@ function setupVideoFallback() {
   const offerDownload = () => {
     if (!link.isConnected) video.parentElement.querySelector('h2')?.after(link);
   };
+  const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    if (!video.error && video.paused && !video.readyState && !navigator.connection?.saveData) {
+      video.preload = window.matchMedia('(max-width: 767px)').matches ? 'auto' : 'metadata';
+    }
+  }, { rootMargin: '450px' });
+  observer?.observe(video);
   source.addEventListener('error', offerDownload);
   video.addEventListener('error', offerDownload);
   if (video.error || video.networkState === 3) offerDownload();
   return () => {
+    observer?.disconnect();
     source.removeEventListener('error', offerDownload);
     video.removeEventListener('error', offerDownload);
     link.remove();
@@ -148,6 +186,7 @@ function setupVideoFallback() {
 }
 
 export default function CoinPageEffects() {
+  useEffect(prepareGuideImages, []);
   useEffect(setupCoinMobileSlides, []);
   useEffect(setupVideoFallback, []);
   return null;

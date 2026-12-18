@@ -32,6 +32,8 @@
   #coin-fabrication-options .coin-size-guide figure {max-width:560px;margin:auto}
 }
 @media (max-width:767px) {
+  picture[data-coin-preview] {display:block;background-repeat:no-repeat;background-size:contain;background-position:center}
+  .coin-size-guide picture[data-coin-preview] {background-size:cover}
   #coin-fabrication-options .finish-gallery-tablist {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
   #coin-fabrication-options .finish-gallery-tab:last-child {grid-column:1/-1}
   #coin-fabrication-options .finish-gallery-heading {margin-bottom:20px}
