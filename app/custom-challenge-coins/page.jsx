@@ -1,5 +1,9 @@
 import CampaignPage from '../lp/custom-metal-gifts/CampaignPage';
 import { productItems } from '../product-item/content';
+import { renderCoinGuide } from './coinGuide';
+import CoinPageEffects from './CoinPageEffects';
+import '../styles/components/finish-gallery.css';
+import './coin-guide.css';
 
 const path = '/custom-challenge-coins';
 const title = 'Custom Challenge Coins for Brands & Events';
@@ -64,6 +68,10 @@ const campaign = {
   heroAlt,
   heroContrast: true,
   brandsAfterVideo: true,
+  mobileSlides: true,
+  hideMobileMap: true,
+  showCustomerPhotos: false,
+  videoPoster: '/assets/images/blog-challenge-coin-coloring.webp',
   moqBenefit: 'Low MOQ',
   desktopImage,
   mobileImage: '/assets/images/campaign-challenge-coins-mobile.webp',
@@ -88,5 +96,10 @@ const campaign = {
 };
 
 export default function Page() {
-  return <CampaignPage campaign={campaign} />;
+  return (
+    <CampaignPage campaign={campaign}>
+      <div dangerouslySetInnerHTML={{ __html: renderCoinGuide() }} />
+      <CoinPageEffects />
+    </CampaignPage>
+  );
 }

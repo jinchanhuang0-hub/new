@@ -151,6 +151,9 @@
   .page[data-quote-tools] [data-campaign-quote] {
     min-height: 44px;
   }
+  .page[data-hide-mobile-map] .mapCard {
+    display: none;
+  }
   .page[data-quote-tools] .contactLayout {
     grid-template-columns: minmax(0, 1fr);
   }

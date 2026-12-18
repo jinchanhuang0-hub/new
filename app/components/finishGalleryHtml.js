@@ -13,7 +13,7 @@ const renderFabricationOptionGrid = ({ id, items, imageScale = "cropped", deskto
       </ul>`;
 
 const renderFabricationOptionSection = (
-  { id, title, description, guide, items, imageScale, gridId, desktopColumns },
+  { id, title, description, guide, items, imageScale, gridId, desktopColumns, renderContent },
   { isTabbed = false, isActive = false } = {},
 ) => `
       <div class="finish-gallery-option-section" id="${escapeHtml(id)}-panel"${isTabbed ? ` role="tabpanel" aria-labelledby="${escapeHtml(id)}-tab" tabindex="0"${isActive ? "" : " hidden"}` : ` aria-labelledby="${escapeHtml(id)}-title"`}>
@@ -22,7 +22,7 @@ const renderFabricationOptionSection = (
           <p>${escapeHtml(description)}</p>
           ${guide ? `<p>${escapeHtml(guide.prefix)} <a href="${escapeHtml(guide.href)}">${escapeHtml(guide.label)}</a>.</p>` : ""}
         </div>
-        ${renderFabricationOptionGrid({ id: gridId || `${id}-grid`, items, imageScale, desktopColumns })}
+        ${renderContent ? renderContent() : renderFabricationOptionGrid({ id: gridId || `${id}-grid`, items, imageScale, desktopColumns })}
       </div>`;
 
 // Match the site's server-rendered HTML sections; keep every fabrication grid in SSR.

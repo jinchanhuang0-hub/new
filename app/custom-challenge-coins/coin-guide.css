@@ -1,0 +1,84 @@
+/* Keep the site's gallery and tab styles. These rules apply only to the coin campaign. */
+#coin-fabrication-options .finish-gallery-subheading p {white-space:normal}
+#coin-fabrication-options .finish-gallery-tabpanels {min-height:0 !important}
+#coin-fabrication-options .finish-gallery-card figcaption {height:auto;min-height:38px}
+#coin-fabrication-options .finish-gallery-grid[data-desktop-columns="5"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+#coin-fabrication-options .finish-gallery-grid[data-desktop-columns="6"] {grid-template-columns:repeat(6,minmax(0,1fr))}
+#coin-fabrication-options .coin-relief-examples {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#coin-fabrication-options figure {margin:0;min-width:0}
+#coin-fabrication-options .coin-relief-examples img {width:100%;height:auto;aspect-ratio:1600/841;border-radius:9px}
+#coin-fabrication-options .coin-relief-examples figcaption {color:var(--text);font-size:15px;line-height:1.55}
+#coin-fabrication-options .coin-relief-examples strong {display:block;margin:12px 0 4px;font-size:18px;color:var(--navy)}
+#coin-fabrication-options .coin-size-guide {display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1fr);gap:24px;align-items:center}
+#coin-fabrication-options .coin-size-guide figure {overflow:hidden;text-align:center}
+#coin-fabrication-options .coin-size-guide img {width:105%;max-width:none;margin-left:-5%;height:auto;aspect-ratio:3.3;object-fit:cover;border-radius:9px}
+#coin-fabrication-options .coin-size-guide figcaption {font-size:13px;color:#52677d;margin:8px auto 0;max-width:45ch;line-height:1.5}
+#coin-fabrication-options table {width:100%;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.4;text-align:left;color:var(--text)}
+#coin-fabrication-options th,#coin-fabrication-options td {padding:10px 12px;border-bottom:1px solid #d7e3ef}
+#coin-fabrication-options th {color:var(--navy);white-space:nowrap}
+#coin-fabrication-options th span {display:block;font-size:13px;color:#4a6076;font-weight:400}
+#coin-fabrication-options thead {background:#e9f2fb}
+
+@media (max-width:1199px) {
+  #coin-fabrication-options .finish-gallery-tabs {width:100%}
+  #coin-fabrication-options .finish-gallery-tablist {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #coin-fabrication-options .finish-gallery-tab {padding-inline:6px}
+  #coin-fabrication-options .finish-gallery-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #coin-fabrication-options .finish-gallery-card figcaption {font-size:14px}
+}
+@media (max-width:899px) {
+  #coin-fabrication-options .finish-gallery-grid,#coin-fabrication-options .finish-gallery-grid[data-desktop-columns="6"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #coin-fabrication-options .coin-size-guide {grid-template-columns:1fr;gap:16px}
+  #coin-fabrication-options .coin-size-guide figure {max-width:560px;margin:auto}
+}
+@media (max-width:767px) {
+  #coin-fabrication-options .finish-gallery-tablist {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  #coin-fabrication-options .finish-gallery-tab:last-child {grid-column:1/-1}
+  #coin-fabrication-options .finish-gallery-heading {margin-bottom:20px}
+  #coin-fabrication-options .finish-gallery-heading p {font-size:15px}
+  #coin-fabrication-options .finish-gallery-grid,#coin-fabrication-options .finish-gallery-grid[data-desktop-columns="6"] {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #coin-fabrication-options .finish-gallery-grid[data-desktop-columns="5"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #coin-fabrication-options .finish-gallery-card figcaption {font-size:13px;line-height:1.25;padding:5px 1px;min-height:32px}
+  #coin-fabrication-options .coin-relief-examples {grid-template-columns:1fr;gap:20px}
+  #coin-fabrication-options .coin-relief-examples img {max-width:520px}
+  #coin-fabrication-options .coin-relief-examples strong {margin-top:8px}
+  #coin-fabrication-options th,#coin-fabrication-options td {padding:9px;font-size:14px}
+}
+@media(max-width:370px) {
+  #coin-fabrication-options .finish-gallery-tab {font-size:14px}
+  #coin-fabrication-options .finish-gallery-grid,#coin-fabrication-options .finish-gallery-grid[data-desktop-columns="6"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Keep vertical page scrolling native while swiping one item per gesture. */
+@media (max-width:767px) {
+  main [data-coin-track] {
+    display:block; width:100%; min-width:0; overflow:hidden; overflow:clip;
+    touch-action:pan-y pinch-zoom; overflow-anchor:none;
+  }
+  main [data-coin-track] > [hidden] { display:none !important; }
+  main [data-coin-track] img { -webkit-user-drag:none; user-select:none; }
+  main [data-coin-track="design"] { overflow-clip-margin:14px; max-width:460px; }
+  main [data-coin-track="certificate"] figure img {
+    height:clamp(248px,76vw,336px); object-fit:contain; margin:0 auto 12px;
+  }
+  #reviews [data-coin-track] > .customer-review-excerpt { min-width:0; overflow-wrap:anywhere; }
+  #reviews [data-coin-track] header { flex-wrap:wrap; }
+  .coin-slide-pager {
+    display:flex; justify-content:center; align-items:center; gap:18px;
+    margin:-4px 0 14px; color:var(--navy); font-size:15px; font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .coin-slide-pager button {
+    display:grid; place-items:center; background:#fff; border:1px solid #aabed2;
+    color:var(--navy); width:44px; height:44px; padding:0; border-radius:50%;
+    cursor:pointer; touch-action:manipulation;
+  }
+  .coin-slide-pager button::after {
+    content:""; width:9px; height:9px; border:solid currentColor;
+    border-width:0 2px 2px 0; transform:translateX(-2px) rotate(-45deg);
+  }
+  .coin-slide-pager button:first-child::after { transform:translateX(2px) rotate(135deg); }
+  .coin-slide-pager button[aria-disabled=true] { cursor:default; border-color:#dce4eb; color:#9caebf; }
+  .coin-slide-pager button[aria-disabled=false]:active { background:var(--navy); color:white; }
+  .coin-slide-pager button:focus-visible { outline:3px solid #d99032; outline-offset:2px; }
+}
