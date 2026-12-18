@@ -9,6 +9,7 @@ const path = '/custom-challenge-coins';
 const title = 'Custom Challenge Coins for Brands & Events';
 const description = 'Create double-sided challenge coins with your logo, artwork and chosen finish. For brands, teams, distributors and event organisers.';
 const desktopImage = '/assets/images/campaign-challenge-coins-desktop.webp';
+const imageDirectory = '/assets/images/coin-campaign';
 const heroAlt = 'Eight challenge coin faces displayed in a factory setting';
 
 export const metadata = {
@@ -45,7 +46,7 @@ const featuredCoins = [
     description: 'Pair your department emblem on the front with your station number or crew name on the back.',
   },
   {
-    image: '/assets/images/campaign-law-enforcement-coins.png',
+    slug: 'law-enforcement-coins',
     alt: 'Assorted challenge coins with an eagle emblem, a SEAL Team coin and an Air Force coin in a blue presentation case',
     title: 'Custom Law Enforcement Coins',
     description: 'Feature your department badge on the front and your unit insignia or a dedication on the back.',
@@ -71,10 +72,16 @@ const campaign = {
   mobileSlides: true,
   hideMobileMap: true,
   showCustomerPhotos: false,
-  videoPoster: '/assets/images/blog-challenge-coin-coloring.webp',
+  videoPoster: `${imageDirectory}/video-poster.webp`,
   moqBenefit: 'Low MOQ',
   desktopImage,
-  mobileImage: '/assets/images/campaign-challenge-coins-mobile.webp',
+  mobileImage: `${imageDirectory}/hero-mobile.webp`,
+  mobileHeroAvif: `${imageDirectory}/hero-mobile.avif`,
+  mobileCertificateImages: {
+    'ISO 9001': `${imageDirectory}/certificate-iso9001-2026.webp`,
+    'ISO 14001': `${imageDirectory}/certificate-iso14001-2026.webp`,
+    FSC: `${imageDirectory}/certificate-fsc-2026.webp`,
+  },
   productHeading: 'Custom Double-Sided Challenge Coins',
   productSubtitle: 'Customise both sides with your logo, artwork and wording. Explore design ideas for your unit, team or company.',
   productColumns: 5,
@@ -85,21 +92,24 @@ const campaign = {
   },
   defaultProduct: 'Challenge Coins',
   products: featuredCoins.map(({ slug, ...card }) => {
-    if (card.image) return card;
-    const product = productItems[slug];
+    const base = `${imageDirectory}/${slug}`;
     return {
       ...card,
-      image: `/${product.image}`,
-      alt: `Front and reverse of the ${product.alt}`,
+      image: `${base}-768.webp`,
+      srcSet: `${base}-384.webp 384w, ${base}-768.webp 768w`,
+      alt: card.alt ?? `Front and reverse of the ${productItems[slug].alt}`,
     };
   }),
 };
 
 export default function Page() {
   return (
-    <CampaignPage campaign={campaign}>
-      <div dangerouslySetInnerHTML={{ __html: renderCoinGuide() }} />
-      <CoinPageEffects />
-    </CampaignPage>
+    <>
+      <link rel="preload" as="image" href={campaign.mobileHeroAvif} type="image/avif" media="(max-width: 600px)" fetchPriority="high" />
+      <CampaignPage campaign={campaign}>
+        <div dangerouslySetInnerHTML={{ __html: renderCoinGuide() }} />
+        <CoinPageEffects />
+      </CampaignPage>
+    </>
   );
 }
