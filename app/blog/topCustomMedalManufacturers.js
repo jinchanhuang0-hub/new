@@ -167,7 +167,9 @@ const companies = [
     title: "Hodges Badge Company Homepage | Medals and Award Ribbons",
     paragraphs: [
       `<a href="https://hodgesbadge.com/pages/custom-medals">Hodges Badge Company</a> offers sculpted metal medals with personalized satin or grosgrain neck ribbons for horse shows, fairs and club competitions.`,
-      `A riding club could keep the same medal for junior and adult divisions and print each division’s name on the ribbon. If ribbon colors already indicate placement, keep that convention. When ordering <a href="/blog/how-to-choose-custom-medal-ribbons">custom medal ribbons</a>, give the supplier a count for each combination of color and wording. A total for blue ribbons alone leaves the split between divisions unclear.`,
+      `A riding club could use the same medal for junior and adult divisions and print each division’s name on the ribbon. If ribbon colors already indicate placement, keep that convention.`,
+      `When ordering <a href="/blog/how-to-choose-custom-medal-ribbons">custom medal ribbons</a>, give the supplier a count for each combination of color and wording. <strong>Hodges applies a setup charge to orders of fewer than 25 printed neck ribbons.</strong> A club ordering 30 ribbons split between 18 marked “Junior” and 12 marked “Adult” should ask whether the threshold applies to the combined quantity or to each version separately.`,
+      `Standard production takes 7–12 business days after artwork approval. Custom spincast medals require approximately six weeks. For a fixed show date, confirm the production schedule for the selected medal style and allow additional time for shipping.`,
     ],
   },
   {
@@ -199,7 +201,9 @@ const companies = [
     title: "Gem Awards Homepage | Custom Team Medals",
     paragraphs: [
       `<a href="https://www.gemawards.com/custom-medals/">Gem Awards</a> offers insert medals with no minimum order. The company prints your design in full color on a 2-inch disc using dye sublimation, then sets the disc into a metal holder. The holder determines the shape and border.`,
-      `For six employee service awards, a buyer could use one holder style and request a different name and service anniversary on each disc. Specify six individual designs when asking for a price. A quote for six copies of the same artwork may leave out the cost of personalization.`,
+      `For six employee service awards, a buyer could request two quotes using the same holder and ribbon. The first would feature each employee’s name and years of service on the front insert. The second would use a shared company logo on all six inserts, with individual names and service milestones engraved on the back.`,
+      `<strong>Ask for the total cost of each option, including any personalization charges.</strong> Gem Awards lists optional back engraving on its <a href="https://www.gemawards.com/product/wreath-custom-medals/">Wreath Custom Medals</a> by the letter, with spaces excluded. Send the complete list of names and inscriptions so the supplier can calculate the engraving cost accurately.`,
+      `A shared front gives the company logo more room. Individual front inserts make each recipient’s achievement visible without turning the medal over.`,
     ],
   },
 ];
