@@ -34,9 +34,9 @@ const questions = [
 
 export const topCustomKeychainManufacturers = {
   slug,
-  title: "Top 10 Custom Keychain Manufacturers for U.S. Buyers (2026)",
-  headline: "Top 10 Custom Keychain Manufacturers & Suppliers in 2026",
-  description: "Compare 10 custom keychain manufacturers and suppliers by product range, minimum orders, lead times and design support for U.S. brands and distributors.",
+  title: "Top 10 Custom Keychain Manufacturers (2027)",
+  headline: "Top 10 Custom Keychain Manufacturers & Suppliers for 2027",
+  description: "Compare 10 custom keychain manufacturers by minimum order, sample options and lead time. See how mold fees affect the cost of 50 PVC or metal keychains.",
   author: "Sunny Huang",
   authorType: "Person",
   authorUrl: "https://uccrafts.com/about/sunny-huang",
@@ -59,11 +59,12 @@ const table = (kind, label, headers, rows) => `<div class="blog-table-wrap">
   </table>
 </div>`;
 
-const pricingTable = table("pricing", "PinLine KT0900G first-order example, June 2025, excluding freight",
-  ["Quantity", "Listed unit price", "One-sided setup", "Order total", "Cost per piece"],
+const pricingTable = table("pricing", "Monterey 2-inch soft enamel keychains, first order before freight, December 2026",
+  ["Quantity", "Listed unit price", "Mold and setup", "Subtotal", "Cost per piece"],
   [
-    ["100", "$6.20", "$325", "$945", "$9.45"],
-    ["250", "$5.10", "$325", "$1,600", "$6.40"],
+    ["50", "$3.97", "$100", "$298.50", "$5.97"],
+    ["100", "$3.73", "$100", "$473", "$4.73"],
+    ["300", "$3.08", "$100", "$1,024", "$3.41"],
   ],
 );
 
@@ -76,7 +77,7 @@ const companies = [
     alt: "Unique Pin homepage with a gold finisher medal, enamel pins, a belt buckle and metal keychains.",
     product: "Enamel storefront charm",
     quantity: "50 pieces",
-    timing: "12–15 working days for production. A physical sample adds 5–7 working days.",
+    timing: "12–15 working days for production. Allow 5–7 working days for a physical sample if requested.",
     width: 1835,
     height: 719,
     body: [
@@ -99,8 +100,8 @@ const companies = [
     height: 1058,
     body: [
       `<p>The Monterey Company can turn a sketch into a digital proof showing the proposed outline. Its <a href="https://montereycompany.com/collections/custom-keychains">published price examples</a> also let a retailer compare two materials at the same size and quantity.</p>`,
-      `<p>For a run of 50, Monterey lists a 2-inch PVC keychain at $3.99 each and a 2-inch enameled metal keychain at $7.99 each. The difference comes to $200 for the order.</p>`,
-      `<p><strong>At a $15 retail price, a 50% gross margin allows $7.50 in landed cost per piece.</strong> The metal example is already $0.49 over budget before freight. The PVC example leaves $3.51 per piece for other costs.</p>`,
+      `<p>For 50 single-sided, 2-inch keychains, Monterey lists <a href="https://montereycompany.com/products/pvc-rubber-keychains">2D PVC with up to six colors</a> at $1.88 each plus a $75 mold fee. That comes to $169, or $3.38 each. The same run in <a href="https://montereycompany.com/products/metal-keychains">soft enamel on metal</a> costs $3.97 per piece plus $100 for the mold and setup. That works out to $298.50, or $5.97 each. Both totals exclude shipping.</p>`,
+      `<p><strong>At a $15 retail price, a 50% gross margin allows $7.50 in landed cost per piece.</strong> That leaves $4.12 per PVC keychain or $1.53 per metal keychain for freight and other costs. If the museum prefers metal, ask for a delivered total of <strong>$375 or less for all 50</strong>.</p>`,
     ],
   },
   {
@@ -111,12 +112,12 @@ const companies = [
     alt: "GS-JJ homepage showing custom metal pins, coins and embroidered patches.",
     product: "Online orders, including single pieces",
     quantity: "1 piece available",
-    timing: "Delivery date depends on the order.",
+    timing: "Confirm the delivery date for your order when you approve the artwork.",
     width: 2051,
     height: 996,
     body: [
       `<p>An agency preparing a client presentation can request a digital mockup from GS-JJ before paying. It can also order a single finished keychain online.</p>`,
-      `<p>For logo placement, the mockup may be enough. To judge a metal fob’s weight and balance, the client needs to hold one.</p>`,
+      `<p>For logo placement, the mockup may be enough. A stock sample can show the finish. To judge how the client’s own shape balances on a ring, request a custom sample and check the tooling and shipping charges.</p>`,
       `<p>Check <a href="https://www.gs-jj.com/keychains/Custom-Keychains">GS-JJ’s mold fee policy</a> before ordering just one. Die-cast zinc alloy and soft PVC styles carry tooling charges. On a single piece, tooling can dominate the total.</p>`,
     ],
   },
@@ -134,7 +135,7 @@ const companies = [
     body: [
       `<p>A jacket logo might include a company name, a city and a founding date. On a narrow embroidered key tag, the smallest line can become difficult to read.</p>`,
       `<p>THE/STUDIO’s <a href="https://www.thestudio.com/custom-keychains/embroidered-keychains/">embroidered keychain service</a> includes one-on-one design assistance and conversion of artwork into a digital embroidery file.</p>`,
-      `<p>Ask for a layout showing the stitched border and eyelet. Print it at actual size. If the city disappears at arm’s length, dropping that line may give the brand name enough room to stand out.</p>`,
+      `<p>Ask for a layout showing the stitched border and eyelet. Print it at actual size. If the city disappears at arm’s length, dropping that line may give the brand name enough room to stand out. If the city must stay, ask for a physical sample to check the stitching.</p>`,
     ],
   },
   {
@@ -145,7 +146,7 @@ const companies = [
     alt: "Vograce homepage with an illustrated holiday banner and a navigation link for keychains.",
     product: "Double-sided clear acrylic",
     quantity: "1 piece",
-    timing: "Use the calculator for production and shipping estimates.",
+    timing: "Use the calculator for production and shipping. Allow extra time to approve the proof.",
     width: 1793,
     height: 897,
     body: [
@@ -196,12 +197,12 @@ const companies = [
     alt: "Sticker Mule homepage showing custom printing and product categories including acrylics.",
     product: "Single-sided acrylic",
     quantity: "As few as 10",
-    timing: "Advertised four-day turnaround. Check the delivery date at checkout.",
+    timing: "Standard U.S. orders take 4 business days to produce, plus shipping.",
     width: 1794,
     height: 596,
     body: [
       `<p>A bookstore hosting a local illustrator might want ten keychains for a weekend signing. <a href="https://www.stickermule.com/products/custom-keychains">Sticker Mule’s acrylic keychains</a> come in custom shapes with full-color printing on one side, a clear connector and a stainless steel ring.</p>`,
-      `<p>Sticker Mule advertises a four-day turnaround and accepts orders as small as ten. Check the arrival date for the store’s ZIP code before announcing availability.</p>`,
+      `<p>Sticker Mule accepts orders as small as ten. Its <a href="https://www.stickermule.com/faqs/stickermule/turnaround-time">standard U.S. schedule</a> allows four business days for production plus two days for shipping. Check the date for the store’s ZIP code at checkout. That <a href="https://www.stickermule.com/stickermule/faqs/shipping">delivery estimate</a> assumes you approve the proof within 24 hours.</p>`,
       `<p>If the store plans to reorder, record signing-day sales separately. Demand during an artist appearance can overstate what the same keychain will sell on an ordinary weekend.</p>`,
     ],
   },
@@ -212,31 +213,31 @@ const companies = [
     domain: "pinline.com",
     alt: "PinLine homepage with custom metal keychains and the PinMachine.com acquisition notice.",
     product: "U.S.-made die-struck brass",
-    quantity: "Pricing starts at 100",
-    timing: "15–20 or 20–25 days for production. Confirm which range applies.",
+    quantity: "First listed tier is 100. Confirm the minimum.",
+    timing: "The listing gives two production ranges, 15–20 and 20–25 days. Confirm timing for your design.",
     width: 1793,
     height: 897,
     body: [
       `<p>PinLine’s KT0900 series suits commemorative designs such as a museum seal or an anniversary emblem struck into solid brass.</p>`,
-      `<p><a href="https://pinline.com/product/die-struck-keychain-made-usa/">PinLine’s June 10, 2025 price list</a> illustrates how setup changes the cost of a first order. The example below uses the KT0900G in a standard shape up to 1¼ inches, with a basic one-sided design, the standard finish and no color fills.</p>`,
-      pricingTable,
-      `<p>Both figures exclude freight. Confirm current prices before budgeting. A custom outline needs a separate quote.</p>`,
+      `<p><a href="https://pinline.com/product/die-struck-keychain-made-usa/">PinLine’s KT0900 price table</a> was last updated on June 10, 2025. Its first price tier is 100 pieces. Ask PinLine to confirm the minimum and send a dated quote for your 2027 order.</p>`,
+      `<p>For the museum seal, request prices for 100 and 250 KT0900G keychains in a standard shape up to 1¼ inches across. Specify one struck side, satin antique brass and no color fills. Ask for setup, a pre-production sample and freight as separate line items. A custom building outline needs a separate tooling quote.</p>`,
     ],
   },
   {
     id: "promotionalkeychains",
     company: "PromotionalKeychains.biz",
-    heading: "Wholesale Keychains for Resellers",
+    heading: "Custom Vinyl Keychains for Bulk Orders",
     domain: "promotionalkeychains.biz",
     alt: "PromotionalKeychains.biz homepage featuring round and rectangular metal keychains beside a gift box.",
     product: "Full-color custom vinyl",
     quantity: "500 pieces",
-    timing: "7 business days for production. New reseller applications are paused.",
+    timing: "7 business days for production after proof approval, plus shipping.",
     width: 1793,
     height: 897,
     body: [
-      `<p>For distributors buying wholesale custom keychains, the <a href="https://www.promotionalkeychains.biz/pages/resellers">reseller program</a> offers blind shipping to eligible accounts. The supplier’s branding stays off the outside of the shipment. <strong>As of December 14, 2026, the company says it has paused new reseller applications.</strong></p>`,
       `<p>The museum’s 500-piece order meets the minimum for the <a href="https://www.promotionalkeychains.biz/products/your-unique-custom-shaped-vinyl-keychains-in-full-color">full-color custom vinyl style</a>, which lists seven business days for production. The <a href="https://www.promotionalkeychains.biz/products/your-unique-custom-shaped-vinyl-keychains">classic vinyl option</a> starts at 1,000 and lists 14 business days.</p>`,
+      `<p>At 500 pieces, the full-color price table lists $0.89 each for front printing and $1.03 for both sides. Adding the opening date to the back would raise the subtotal from $445 to $515 before shipping. The standard sample shows an existing design. Request a free proof to check the museum’s artwork.</p>`,
+      `<p><strong>When we checked on December 23, 2026, PromotionalKeychains.biz was not accepting new reseller applications.</strong> Its <a href="https://www.promotionalkeychains.biz/pages/resellers">reseller program</a> offers blind shipping to eligible accounts. Confirm eligibility before promising an unbranded shipment to your client.</p>`,
     ],
   },
 ];
@@ -305,13 +306,13 @@ export const keychainManufacturersArticleHtml = `<article id="${slug}" class="se
         <p>The shop needs a custom outline at a price that leaves room for a retail margin. For the event, a logo printed on a standard tag may work, provided the whole order arrives on time.</p>
         <div class="blog-quick-answer" id="quick-answer">
           <p class="kc-title"><strong>Quick Answer</strong></p>
-          <p>For a custom metal silhouette, start with <strong>Unique Pin</strong> and <strong>The Monterey Company</strong>. For 500 event giveaways, <strong>PromotionalKeychains.biz</strong> lists seven business days of production for full-color vinyl.</p>
-          <p>If you need U.S.-made brass, compare <strong>WizardPins</strong> for printed artwork and <strong>PinLine</strong> for a die-struck design. WizardPins advises allowing extra time for orders of 500 or more.</p>
+          <p>For a custom metal silhouette, start with <strong>Unique Pin</strong> and <strong>The Monterey Company</strong>. For 500 event giveaways, <strong>PromotionalKeychains.biz</strong> lists seven business days to produce full-color vinyl keychains after proof approval. Allow time for shipping.</p>
+          <p>For U.S.-made brass, compare <strong>WizardPins</strong> for printed artwork and <strong>PinLine</strong> for a die-struck seal. Allow extra time at WizardPins for 500 or more. Ask PinLine for a fresh quote because its price table dates to 2025.</p>
         </div>
         <p class="kc-title"><strong>How We Selected These Manufacturers</strong></p>
         <p>We chose companies serving U.S. buyers that publish ordering terms for at least one custom keychain style. We compared product specifications, minimums, design support, fees and timelines. U.S. manufacturing claims apply only to the products identified.</p>
         <p><strong>Unique Pin publishes this guide and appears first.</strong> We based this shortlist on public information. We did not conduct independent product tests or assign quality scores.</p>
-        <p class="kc-note">Supplier information reviewed and homepage screenshots captured <time datetime="2026-12-14">December 14, 2026</time>. Offers may change.</p>
+        <p class="kc-note">Supplier terms reviewed <time datetime="2026-12-23">December 23, 2026</time>. Homepage screenshots taken <time datetime="2026-12-14">December 14, 2026</time>. Confirm prices and delivery dates before ordering.</p>
       </header>
       <details class="blog-mobile-toc"><summary>In This Guide</summary>${contents}</details>
       <div class="blog-article-main">
@@ -321,8 +322,10 @@ export const keychainManufacturersArticleHtml = `<article id="${slug}" class="se
         ${profiles}
         <h2 id="choosing">How to Choose a Custom Keychain Manufacturer for Your Business</h2>
         <p><strong>Does the shape drive the sale?</strong> If the museum’s architecture is the draw, keep the silhouette and compare <a href="/blog/custom-metal-keychain-materials">custom metal keychain materials</a>. If a museum seal works equally well, a standard brass shape opens up another option.</p>
-        <p><strong>How much inventory can the shop sell?</strong> PinLine’s 100-piece example exceeds the $7.50 cost limit. The 250-piece order leaves $1.10 per unit for freight and other costs, but it ties up an extra $655.</p>
-        <p>Suppose the shop sells 25 pieces a month for four months, then demand for the “Opening Weekend” design dries up. Sales total $1,500. <strong>That’s $100 less than the shop paid for 250 pieces</strong>, with 150 still on the shelf. For a short selling season, look for a lower-cost option at 100 pieces or choose a design the shop can sell year-round.</p>
+        <p><strong>How much inventory can the shop sell?</strong> Compare three quantities for a first order of 2-inch, single-sided soft enamel keychains using <a href="#monterey">Monterey’s prices</a>. Each order includes one $100 mold and setup fee. The figures exclude freight and optional extras.</p>
+        ${pricingTable}
+        <p>At 25 sales a month, the shop would sell 100 pieces in four months. Ordering 300 brings the cost down to about $3.41 each, but the shop pays <strong>$551 more up front</strong> and still has 200 pieces on the shelf after four months.</p>
+        <p>For an “Opening Weekend” design, the 100-piece order covers the forecast. If the shop wants the lower unit cost on 300, consider leaving the date off the keychain so it can sell year-round.</p>
         <p><strong>When must the giveaways arrive?</strong> If staff need two days to prepare, put that earlier receiving date on the purchase order. Ask for the latest date you can approve the artwork and still receive all 500 pieces on time.</p>
         <p><strong>Whose name will the client see?</strong> Ask the custom keychain supplier to confirm the return address, packing slip and tracking email. Even with a plain carton, a tracking email can identify the supplier.</p>
         <h2 id="faq">Frequently Asked Questions About Custom Keychain Manufacturers</h2>
