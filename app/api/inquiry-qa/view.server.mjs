@@ -21,11 +21,11 @@ async function run(full){
   let ticket='',total=0
   const log=s=>{el('log').textContent+=((Date.now()-start)/1000).toFixed(2)+'s  '+s+'\\n'}
   const check=(ok,msg)=>{if(!ok)throw Error(msg);log('✓ '+msg);total++}
-  const call=async(side,mode,kind='send')=>{
+  const call=async(side,mode,kind='send',signal=AbortSignal.timeout(145000))=>{
     const body=kind==='send'&&['art','slow','long'].includes(mode)?image:undefined
     const headers={'x-qa-client':'receipt-check','x-qa-mode':mode,'x-qa-kind':kind,'x-qa-ticket':ticket}
     if(body)headers['content-type']='image/png'
-    const reply=await fetch('/api/inquiry-qa/'+side,{method:'POST',mode:'same-origin',cache:'no-store',redirect:'error',headers,body,signal:AbortSignal.timeout(145000)})
+    const reply=await fetch('/api/inquiry-qa/'+side,{method:'POST',mode:'same-origin',cache:'no-store',redirect:'error',headers,body,signal})
     const data=await reply.json().catch(()=>null)
     if(!data||data.side!==side||!data.marker)throw Error(side+' HTTP '+reply.status+'，请检查预览域名、分支、凭据与限额')
     log(side.toUpperCase()+' '+mode+' '+kind+' • '+reply.status+' • '+data.region+' / '+data.marker+
@@ -54,6 +54,33 @@ async function run(full){
       check([one,two,three].every(r=>r.status===(mode==='reject'?502:202))&&
         one.calls===1&&!two.calls&&!three.calls,mode==='reject'?'明确拒绝后没有重复发送':'状态不明时不发第二次，也不误报成功')
     }
+    // Independent of the long control test, drop the actual client connection
+    // once the other process sees the reservation. Never retry the upload.
+    const dropped=full?'slow':'long'
+    if(full){
+      const controller=new AbortController()
+      const lost=call('a',dropped,'send',controller.signal).then(()=>false,e=>e.name==='AbortError')
+      let pending
+      for(const ms of [250,300,450,650]){
+        await delay(ms)
+        pending=await read('b',dropped)
+        if(pending.status!==404)break
+      }
+      controller.abort()
+      const cancelled=await lost
+      check(cancelled&&pending?.status===202&&!pending.calls&&!pending.bytes,
+        'B 确认原请求已受理且处理中，浏览器中断 A 的上传连接')
+      let found
+      for(const ms of [0,650,1800,3300,3500]){
+        if(ms)await delay(ms)
+        found=await read('b',dropped)
+        if(found.status!==202)break
+      }
+      const verify=await read('a',dropped)
+      check(found.status===200&&found.receipt&&verify.status===200&&found.receipt===verify.receipt&&
+            !found.calls&&!verify.calls&&!found.bytes&&!verify.bytes&&found.marker!==verify.marker,
+            '实际中断请求后，两进程仅查状态并返回同一回执')
+    }
     const mode=full?'long':'slow'
     const original=call('a',mode)
     const timeout=await Promise.race([original.then(()=>false),delay(full?90000:600).then(()=>true)])
@@ -69,7 +96,7 @@ async function run(full){
       recovered.bytes===0&&origin.receipt===recovered.receipt,'延迟后经 B 查回 A 的原编号，未重传图稿')
     const cross=art.marker!==lookup.marker&&origin.marker!==recovered.marker
     el('summary').textContent=total+' 项通过。'+(cross?'两组 A、B 回执读写均有不同进程标记。':'进程标记未能完全区分，跨进程验收待确认。')
-    log('计时只模拟客户端超时，不会断开原连接，原响应仅用于事后比对。')
+    log('最后一组延迟对照保留原连接，核对返回的原始编号。')
   }catch(error){el('summary').textContent='验收未完成，已通过 '+total+' 项';log('× '+error.message)}
 }
 el('run').onclick=()=>run(false)
