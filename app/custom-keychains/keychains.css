@@ -98,8 +98,6 @@ html:has(#keychain-page){scroll-behavior:smooth;scroll-padding-top:14px}
 #keychain-page .select{position:relative}
 #keychain-page .select select{appearance:none;padding-right:38px;cursor:pointer}
 #keychain-page .select svg{position:absolute;top:50%;right:14px;transform:translateY(-50%);pointer-events:none}
-#keychain-page .check{display:flex;align-items:center;gap:9px;font-size:1rem;cursor:pointer;font-weight:400;min-height:32px;margin-block:-4px}
-#keychain-page .check input{width:19px;height:19px;accent-color:var(--navy);margin:0}
 #keychain-page .attachments label{font-size:1rem}
 #keychain-page .attachments label:hover{text-decoration:underline}
 #keychain-page .sr:focus-visible+label{outline:2px solid #2179e8;outline-offset:2px}
@@ -235,7 +233,6 @@ body:has(#keychain-page dialog[open]){overflow:hidden}
  #keychain-page #upload-msg:empty{display:none}
  #keychain-page .privacy{font-size:.8rem}
  #keychain-page .quote-copy>p{font-size:1rem}
- #keychain-page .check{font-size:.95rem;min-height:38px}
  #keychain-page .send{margin-top:13px}
  #keychain-page .footer-inner{padding-block:20px;justify-content:center;gap:9px 18px;font-size:.9rem}
  #keychain-page .footer-inner strong{display:none}
@@ -436,7 +433,6 @@ body:has(#keychain-page dialog[open]) #keychain-page .sticky{display:none}
 #keychain-page #files small{font-size:.82rem}
 #keychain-page #files button{min-height:44px;min-width:44px;display:grid;place-items:center}
 #keychain-page #files button:hover{background:#daeee5;border-radius:8px}
-#keychain-page #quote-form .check{cursor:pointer;min-height:44px;margin-block:-14px -9px}
 #keychain-page .extra-info{border-top:1px solid var(--rule)}
 #keychain-page .extra-info summary{display:flex;align-items:center;gap:5px;min-height:46px;cursor:pointer;list-style:none;font-weight:700;font-size:.96rem;line-height:1.25}
 #keychain-page .extra-info summary::-webkit-details-marker{display:none}
@@ -468,7 +464,6 @@ body:has(#keychain-page dialog[open]) #keychain-page .sticky{display:none}
  #keychain-page #quote-form .file-help{gap:0 6px}
  #keychain-page #quote-form .file-help>*{font-size:.825rem;min-height:40px}
  #keychain-page #quote-form .file-help svg{width:13px}
- #keychain-page #quote-form .check{margin-block:-10px -7px}
  #keychain-page #quote-form .extra-info summary{font-size:.91rem;min-height:44px}
  #keychain-page #quote-form .send{margin-top:6px}
  #keychain-page #quote-form .privacy{margin-top:8px;font-size:.82rem}
@@ -490,7 +485,6 @@ body:has(#keychain-page dialog[open]) #keychain-page .sticky{display:none}
  #keychain-page .qty-short{display:inline}
  #keychain-page .qty-full{display:none}
  #keychain-page #quote-form .extra-info summary .optional{font-size:.78rem}
- #keychain-page #quote-form .check{font-size:.89rem}
  #keychain-page #quote-form .drop-area{gap:8px}
  #keychain-page #quote-form .file-help{gap:0}
  #keychain-page #quote-form .drop-area>svg{width:22px}

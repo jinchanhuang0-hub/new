@@ -136,6 +136,7 @@ export const markup = String.raw`<svg xmlns="http://www.w3.org/2000/svg" aria-hi
           <label>Name <span class="req" aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
           <label>Email <span class="req" aria-hidden="true">*</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"></label>
           <label class="wide">Country or region <span class="req" aria-hidden="true">*</span><input name="country" type="text" autocomplete="country-name" required maxlength="120"></label>
+          <label class="wide">Phone number <span class="optional">(optional)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Include country code" maxlength="40" dir="ltr"></label>
           <div class="qty">
             <label><span class="qty-full">Quantity</span><span class="qty-short">Qty</span> <span class="optional">(optional)</span><input name="quantity" aria-label="Quantity (optional)" type="text" inputmode="numeric" placeholder="e.g. 50" maxlength="9" pattern="[1-9][0-9]*" title="Enter the number of pieces, e.g. 50" aria-describedby="quantity-hint low-qty"></label>
             <small id="quantity-hint"><span class="d-extra">Minimum order of</span><span class="short-min">Min.</span> <strong>50 pieces</strong></small>
@@ -163,10 +164,8 @@ export const markup = String.raw`<svg xmlns="http://www.w3.org/2000/svg" aria-hi
               </div>
             </div>
           </div>
-          <label class="wide check"><input name="sample" type="checkbox">I’d like a physical sample first</label>
           <details class="wide extra-info" id="extras">
-            <summary>Phone &amp; project details <span class="optional">(optional)</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
-            <label>Phone number <span class="optional">(optional)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Include country code" maxlength="40" dir="ltr"></label>
+            <summary>Add project details <span class="optional">(optional)</span><svg aria-hidden="true"><use href="#chev"/></svg></summary>
             <label>Project details <span class="optional">(optional)</span><textarea name="message" rows="2" placeholder="Size, delivery date, postal code or design notes" maxlength="4000"></textarea></label>
           </details>
         </div>

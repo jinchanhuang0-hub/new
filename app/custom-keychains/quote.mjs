@@ -6,7 +6,7 @@ const fingerprint = file => JSON.stringify([file.name,file.size,file.lastModifie
 
 export function bindQuote({$, root, form, review, choice, compact, styles, label, sample, production, element, integration, signal}) {
   const submit = form.querySelector('.send'), qty = form.elements.quantity, photo = $('art');
-  const sampleBox = form.elements.sample, extras = $('extras');
+  const extras = $('extras');
   const warning = $('file-warning'), uploadMsg = $('upload-msg');
   const drop = form.querySelector('.drop-area'), errorBox = $('submit-error');
   let pending = false, preparing = false, done = false, expanded = false, touched = false;
@@ -17,7 +17,7 @@ export function bindQuote({$, root, form, review, choice, compact, styles, label
   const sum = () => selectedFiles.reduce((total,entry)=>total+entry.file.size,0);
   function extraFields(){
     if (compact.matches) {
-      extras.open = expanded || Boolean(form.elements.phone.value || form.elements.message.value);
+      extras.open = expanded || Boolean(form.elements.message.value);
     } else extras.open = true;
   }
   listen(extras,'toggle',()=>{ if(compact.matches) expanded=extras.open; });
@@ -26,7 +26,7 @@ export function bindQuote({$, root, form, review, choice, compact, styles, label
   function refreshQuote(){
     const item=style(), low = qty.validity.valid && Number(qty.value)>0 && Number(qty.value)<50;
     $('low-qty').hidden = !low;
-    $('low-qty').textContent = low ? (sampleBox.checked ? 'We’ll confirm sample pricing and quantity with you.' : 'Bulk orders start at 50. You can still ask about samples.') : '';
+    $('low-qty').textContent = low ? 'Bulk orders start at 50. You can still ask about samples.' : '';
     const otherStyle = item && item.key !== new URLSearchParams(location.search).get('style');
     $('lead-times').hidden = !otherStyle;
     $('lead-times').textContent = otherStyle ? item.type + ' · Samples ' + sample(item).split(' ')[0] + ' / Production ' + production(item).split(' ')[0] + ' working days. Shipping extra.' : '';
@@ -42,7 +42,6 @@ export function bindQuote({$, root, form, review, choice, compact, styles, label
   }
   listen(choice,'change',refreshQuote);
   listen(qty,'input',refreshQuote);
-  listen(sampleBox,'change',refreshQuote);
   refreshQuote();
   function busy() {
     submit.disabled = pending || preparing || done;
