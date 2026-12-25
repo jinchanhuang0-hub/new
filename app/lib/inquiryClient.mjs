@@ -14,6 +14,7 @@ const serverId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 const canReportAds = () => canSendProductionAnalytics() && hasAdvertisingConsent();
 const cleanPath = (path = "") => path.replace(/\/$/, "") || "/";
 const thankYou = "/thank-you";
+const keychainThankYou = "/custom-keychains/thank-you";
 const campaignThankYou = "/lp/custom-metal-gifts/thank-you";
 
 export function clearPendingInquiryAds() {
@@ -38,7 +39,7 @@ export function retryPendingInquiryAds() {
     return;
   }
   const path = cleanPath(window.location.pathname);
-  if (path !== thankYou && path !== campaignThankYou) return;
+  if (path !== thankYou && path !== campaignThankYou && path !== keychainThankYou) return;
   if (!window.__uccraftsAdsConfigured || typeof window.gtag !== "function") return;
   try {
     const raw = window.sessionStorage.getItem(pendingAdsKey);
@@ -51,7 +52,9 @@ export function retryPendingInquiryAds() {
         || age < 0 || age > receiptLifetime || typeof type !== "string") return;
     const from = new URL(document.referrer);
     if (from.origin !== window.location.origin || inquiryPageType(cleanPath(from.pathname)) !== type) return;
-    if (path !== (type.endsWith("_lp") ? campaignThankYou : thankYou)) return;
+    const target = type === "custom_keychains_lp" ? keychainThankYou
+      : type.endsWith("_lp") ? campaignThankYou : thankYou;
+    if (path !== target) return;
     window.gtag("event", "conversion", { send_to: ADS_DESTINATION, transaction_id: id });
   } catch { /* Invalid receipts, hidden referrers or blocked tags end this attempt. */ }
 }

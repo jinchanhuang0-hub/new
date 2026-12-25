@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { sendKeychainOnce } from "../../lib/keychainReceipts.server.mjs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { coinSourceMailFields } from "../../lib/coinInquirySource.mjs";
@@ -238,6 +239,11 @@ export async function POST(request) {
   if (uploads.reduce((total, upload) => total + upload.size, 0) > maxTotalAttachmentBytes) {
     return Response.json({ message: attachmentSizeMessage }, { status: 413 });
   }
+  let keychainEntry = false;
+  try {
+    keychainEntry = fields.product === "Keychains"
+      && new URL(fields.pageUrl).pathname.replace(/\/$/, "") === "/custom-keychains";
+  } catch { /* The generic website form accepts a page title only. */ }
   const attachments = [];
   for (const upload of uploads) {
     const originalName = upload.name || "";
@@ -253,7 +259,10 @@ export async function POST(request) {
     }
 
     const content = Buffer.from(await upload.arrayBuffer());
-    if (!matchesSignature(content, rule.signature)) {
+    const brokenKeychainPng = keychainEntry && extension === ".png" &&
+      (content.length < 57 || content.toString("ascii", 12, 16) !== "IHDR"
+       || !content.includes(Buffer.from("0000000049454e44ae426082", "hex"), 33));
+    if (!matchesSignature(content, rule.signature) || brokenKeychainPng) {
       return Response.json(
         { message: "The artwork file content does not match its filename. Please export it again and retry." },
         { status: 400 },
@@ -279,6 +288,7 @@ export async function POST(request) {
   try {
     const path = new URL(fields.pageUrl).pathname.replace(/\/$/, "") || "/";
     formPage = new Map([
+      ["/custom-keychains", "钥匙扣专页"],
       ["/custom-medals", "奖牌专页"],
       ["/custom-challenge-coins", "双面币专页"],
       ["/custom-belt-buckles", "皮带扣专页"],
@@ -319,8 +329,7 @@ export async function POST(request) {
     .map(([label, value]) => `${label}: ${value}`)
     .join("\n");
 
-  try {
-    await createTransporter().sendMail({
+  const send = () => createTransporter().sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
       to: inquiryTo,
       replyTo: fields.email,
@@ -333,6 +342,16 @@ export async function POST(request) {
       `,
       attachments,
     });
+  const key = getFormValue(formData, "request_id");
+  if (key && keychainEntry) {
+    const result = await sendKeychainOnce(key, fields, attachments, inquiryId, send);
+    if (result.status !== 200) {
+      return Response.json({ message: "Inquiry could not be confirmed." }, {status: result.status});
+    }
+    return Response.json({message: "Inquiry sent successfully.", success: true, inquiry_id: result.id});
+  }
+  try {
+    await send();
   } catch {
     return Response.json({ message: "Inquiry could not be sent. Please try again later." }, { status: 502 });
   }

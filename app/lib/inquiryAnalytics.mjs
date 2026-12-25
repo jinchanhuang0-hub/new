@@ -1,6 +1,8 @@
 import { canSendProductionAnalytics } from "./analyticsGate.mjs";
 
 const campaignPageTypes = new Map([
+  ["/custom-keychains", "custom_keychains_lp"],
+  ["/custom-keychains/", "custom_keychains_lp"],
   ["/custom-belt-buckles", "custom_belt_buckles_lp"],
   ["/custom-medals", "custom_medals_lp"],
   ["/custom-challenge-coins", "custom_challenge_coins_lp"],
@@ -41,6 +43,15 @@ const formContext = (form) => ({
   form_id: inquiryFormId(form, window.location.pathname),
   page_type: inquiryPageType(window.location.pathname),
 });
+
+export const reportKeychainStart = (form) =>
+  pushEvent("uccrafts_inquiry_start", formContext(form));
+
+// Accept only the selection outcome. Filenames and artwork stay out of analytics.
+export function reportKeychainArtwork(form, status) {
+  if (!["ready", "partial", "rejected", "skipped"].includes(status)) return;
+  pushEvent("uccrafts_keychain_artwork", { ...formContext(form), artwork_status: status });
+}
 
 export const reportInquirySubmitClick = (form) =>
   pushEvent("uccrafts_inquiry_submit_click", formContext(form));

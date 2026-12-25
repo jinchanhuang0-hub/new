@@ -77,11 +77,11 @@ const removeAnalyticsCookies = (adsOnly = false) => {
 function CookieNotice({ pathname }) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    if (pathname !== "/custom-challenge-coins" && pathname !== "/custom-medals") {
+    if (pathname !== "/custom-challenge-coins" && pathname !== "/custom-medals" && pathname !== "/custom-keychains") {
       setCompact(false);
       return;
     }
-    const phone = window.matchMedia("(max-width: 767px)");
+    const phone = window.matchMedia(pathname === "/custom-keychains" ? "(max-width: 1024px)" : "(max-width: 767px)");
     const update = () => setCompact(phone.matches);
     update();
     phone.addEventListener("change", update);
