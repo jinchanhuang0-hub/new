@@ -30,7 +30,7 @@ export const markup = String.raw`<svg xmlns="http://www.w3.org/2000/svg" aria-hi
     <div class="wrap hero-inner">
       <div class="copy">
         <h1 id="title">Custom Keychains<br>with Your Logo</h1>
-        <p id="intro"><strong>Bulk orders from 50 pieces</strong><span class="d-extra"> for brands, retailers and events</span>.</p>
+        <p id="intro">OEM/ODM production backed by team experience since 2003, with free artwork support, <strong>MOQ 50 pieces</strong> and in-house quality control.</p>
         <a href="#inquiry" class="cta" id="hero-cta" data-campaign-quote>Get a Free Quote</a>
       </div>
       <div id="featured" hidden></div>

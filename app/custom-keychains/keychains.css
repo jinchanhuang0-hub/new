@@ -636,3 +636,15 @@ body:has(.privacy-consent) #keychain-page .sticky{display:none}
   }
 
 }
+
+/* Fit the longer introduction without changing style-specific landing pages. */
+#keychain-page #intro strong{white-space:nowrap}
+@media (min-width:701px){
+  #keychain-page:not(.focused) #intro{max-width:24em}
+}
+@media (min-width:701px) and (max-width:990px){
+  #keychain-page:not(.focused) #intro{font-size:clamp(.8125rem,1.8vw,1rem);letter-spacing:-.014em;line-height:1.32;margin-block:9px 13px}
+}
+@media (max-width:700px){
+  #keychain-page:not(.focused) #intro{font-size:clamp(.8125rem,3.86vw,1.0625rem);line-height:1.32;margin:7px -1.5vw 12px;letter-spacing:-.012em;text-shadow:0 1px 4px #041b32}
+}
