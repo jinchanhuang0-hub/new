@@ -1,3 +1,4 @@
+import { bindFabrication } from './fabrication.mjs';
 import { bindQuote } from './quote.mjs';
 
 export function mountKeychains(root, integration = null) {
@@ -135,7 +136,8 @@ $('use-style').addEventListener('click', () => {
   });
 });
 $('recommend').addEventListener('click', () => {choice.value = '';choice.dispatchEvent(new Event('change',{bubbles:true}));});
-for (const modal of [review,details,$('viewer')]) {
+bindFabrication(root, signal);
+for (const modal of [review,details,$('viewer'),$('fab-zoom')]) {
   modal.querySelector('.close').onclick = () => modal.close();
   modal.addEventListener('click', e => {
     if (e.target !== modal) return;
@@ -320,9 +322,9 @@ stage.addEventListener('touchend',event=>{
   if(Math.abs(movement)>45 && Math.abs(movement)>1.6*Math.abs(rise)) showAt(docAt+(movement<0?1:-1));
 }, {passive:true});
 stage.addEventListener('touchcancel',()=>{ firstTouch=null; });
-for (const popup of [viewer,details,review]) popup.addEventListener('close',refreshSticky);
+for (const popup of [viewer,details,review,$('fab-zoom')]) popup.addEventListener('close',refreshSticky);
 window.addEventListener('load',refreshSticky,{signal});
-const section = { '#inquiry': 'inquiry', '#company': 'company', '#certificates': 'certificates' }[location.hash];
+const section = { '#fabrication': 'fabrication', '#inquiry': 'inquiry', '#company': 'company', '#certificates': 'certificates' }[location.hash];
 if (section) document.fonts.ready.then(() => {
   if (!signal.aborted && location.hash === '#' + section) {
     $(section).scrollIntoView({block:'start', behavior:'instant'});

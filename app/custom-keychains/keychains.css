@@ -648,3 +648,73 @@ body:has(.privacy-consent) #keychain-page .sticky{display:none}
 @media (max-width:700px){
   #keychain-page:not(.focused) #intro{font-size:clamp(.8125rem,3.86vw,1.0625rem);line-height:1.32;margin:7px -1.5vw 12px;letter-spacing:-.012em;text-shadow:0 1px 4px #041b32}
 }
+
+/* Keychain fabrication options */
+#keychain-page #fabrication{background:var(--mist);padding-block:clamp(40px,3.7vw,68px);text-align:center}
+#keychain-page .fab-tabs{display:inline-grid;grid-template-columns:1fr 1.14fr 1fr;vertical-align:top;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:4px;margin-top:24px;width:min(100%,536px)}
+#keychain-page .fab-tabs button{display:flex;gap:9px;justify-content:center;align-items:center;font-size:1rem;font-weight:700;min-height:46px;border-radius:10px;letter-spacing:-.02em}
+#keychain-page .fab-tabs button[aria-selected=true]{background:var(--navy);color:white}
+#keychain-page .fab-tabs button[aria-selected=true] svg{color:var(--yellow)}
+#keychain-page .fab-tabs svg{width:21px;height:21px}
+#keychain-page .fab-caption{font-size:1.04rem;color:var(--muted);line-height:1.4;margin:17px auto 24px;text-wrap:balance}
+#keychain-page .fab-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.28vw,24px)}
+#keychain-page .fab-choice{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;cursor:zoom-in;scroll-margin-block:18px 82px;border-radius:14px}
+#keychain-page .fab-pic{display:grid;width:100%;overflow:hidden;aspect-ratio:1/1;place-items:center;background:white;border-radius:14px;border:1px solid var(--rule)}
+#keychain-page .fab-pic img{width:100%;height:100%;object-fit:contain;min-height:0;transition:transform .2s}
+#keychain-page .fab-label{display:block;font-weight:700;line-height:1.22;font-size:clamp(.95rem,1.17vw,1.17rem);letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+#keychain-page #fab-attachments .fab-choices{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1020px);margin:auto;row-gap:22px}
+#keychain-page #fab-packaging .fab-choices{grid-template-columns:repeat(7,minmax(0,1fr))}
+#keychain-page #fab-packaging .fab-pic{aspect-ratio:4/3}
+#keychain-page #fab-zoom{width:min(532px,92vw);padding:18px 24px 24px}
+#keychain-page #fab-large{width:100%;height:min(52svh,75vw,460px);object-fit:contain;touch-action:pan-y pinch-zoom}
+#keychain-page #fab-zoom .close,#keychain-page .fab-nav button{height:44px;width:44px;display:grid;place-items:center;background:var(--mist);border-radius:50%;flex-shrink:0}
+#keychain-page .fab-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+#keychain-page #fab-name{font-size:1.3rem;letter-spacing:-.035em;line-height:1.2}
+#keychain-page #fab-index{display:block;color:var(--muted);font-size:.88rem}
+#keychain-page #fab-note{color:var(--muted);font-size:.94rem;text-wrap:pretty;margin-top:14px}
+@media(hover:hover){
+ #keychain-page .fab-choice:hover .fab-pic{border-color:#8aa0b6}
+ #keychain-page .fab-choice:hover img{transform:scale(1.035)}
+ #keychain-page .fab-tabs button[aria-selected=false]:hover{background:var(--mist)}
+ #keychain-page .fab-nav button:hover,#keychain-page #fab-zoom .close:hover{background:var(--yellow)}
+}
+@media(max-width:910px){
+ #keychain-page .fab-choices{gap:10px}
+ #keychain-page #fab-packaging .fab-label{font-size:.875rem}
+}
+@media(max-width:700px){
+ #keychain-page #fabrication{padding-block:32px}
+ #keychain-page #fab-title{font-size:clamp(1.16rem,6vw,2.12rem)}
+ #keychain-page .fab-tabs{margin-top:17px;padding:3px;border-radius:12px;grid-template-columns:.93fr 1.15fr 1fr}
+ #keychain-page .fab-tabs button{border-radius:9px;font-size:clamp(.83rem,3.68vw,1rem);min-height:44px;letter-spacing:-.025em}
+ #keychain-page .fab-caption{font-size:clamp(.86rem,3.75vw,.99rem);margin:13px auto 18px}
+ #keychain-page .fab-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 2.15vw}
+ #keychain-page .fab-label{margin-top:8px;font-size:clamp(.78rem,3.58vw,1rem)}
+ #keychain-page .fab-pic,#keychain-page .fab-choice{border-radius:10px}
+ #keychain-page #fab-attachments .fab-choices{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px}
+ #keychain-page #fab-attachments .fab-choice{display:grid;grid-template-columns:min(38%,78px) 1fr;gap:5px;padding:4px 6px 4px 2px;text-align:left;background:white;border:1px solid var(--rule)}
+ #keychain-page #fab-attachments .fab-pic{border:none}
+ #keychain-page #fab-attachments .fab-label{margin:0;line-height:1.18;overflow-wrap:anywhere}
+ #keychain-page #fab-packaging .fab-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #keychain-page #fab-packaging .fab-label{font-size:clamp(.78rem,3.58vw,1rem)}
+ #keychain-page #fab-packaging .fab-choice[data-option=backer-card]{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;background:white;border:1px solid var(--rule);overflow:hidden}
+ #keychain-page #fab-packaging .fab-choice[data-option=backer-card] .fab-pic{width:45%;border-radius:0;border:none;aspect-ratio:1.5}
+ #keychain-page #fab-packaging .fab-choice[data-option=backer-card] .fab-label{margin:0 8px 0 0}
+ #keychain-page #fab-zoom{padding:18px 14px}
+ #keychain-page #fab-name{font-size:1.08rem}
+ #keychain-page #fab-note{font-size:.88rem}
+}
+@media(max-width:530px){#keychain-page .fab-tabs svg{display:none}}
+@media(max-width:355px){
+ #keychain-page .fab-tabs button{font-size:.8rem}
+ #keychain-page #fab-attachments .fab-label{font-size:.75rem}
+}
+@media(prefers-reduced-motion:reduce){#keychain-page .fab-pic img{transition:none}}
+
+/* Leave the rail and key rings clear on extra narrow phones. */
+@media(max-width:340px){
+ #keychain-page:not(.focused) .kc-hero .copy{padding-top:12px}
+ #keychain-page:not(.focused) h1{font-size:8.7vw}
+ #keychain-page:not(.focused) #intro{margin-block:4px 8px;line-height:1.21}
+ #keychain-page:not(.focused) .kc-hero .cta{padding:9px 22px}
+}

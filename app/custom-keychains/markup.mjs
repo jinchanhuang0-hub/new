@@ -1,3 +1,4 @@
+import { fabrication } from './fabrication.mjs';
 // Static content only. Never interpolate user input into the page HTML.
 export const markup = String.raw`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="library">
   <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.5 5.5M7 10h6m-3-3v6"/></symbol>
@@ -59,6 +60,8 @@ export const markup = String.raw`<svg xmlns="http://www.w3.org/2000/svg" aria-hi
     <div class="product-grid" id="catalog"></div>
     <div class="help"><span>Not sure which style fits your logo?</span> <a href="#inquiry" id="recommend">Ask for a recommendation</a></div>
   </section>
+
+  ${fabrication}
 
   <section id="company" aria-labelledby="company-heading">
     <div class="wrap company-content">
